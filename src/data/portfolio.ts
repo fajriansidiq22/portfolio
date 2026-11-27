@@ -323,7 +323,7 @@ export const portfolioData: PortfolioData = {
       description:
         'Proyek redesign website profil Dinas Tenaga Kerja dan Transmigrasi Kabupaten Penajam Paser Utara menggunakan metode Design Thinking, mencakup riset kebutuhan pengguna, pembuatan wireframe & prototipe Figma, serta peningkatan website SIAP GERAK.',
       tags: ['Figma', 'UI/UX Design', 'Design Thinking', 'Prototyping'],
-      liveUrl: '#',
+      liveUrl: 'https://www.figma.com/proto/xx86fwDMAMQDmdrEli8t0k/Project-KP?node-id=62-5998&t=UIIQyQPW0uyFE7iq-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1',
       sourceUrl: '#',
       hoverColor: '',
     },

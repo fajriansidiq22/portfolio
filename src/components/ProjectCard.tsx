@@ -77,18 +77,34 @@ export default function ProjectCard({ project }: ProjectCardProps) {
 
       {/* Footer links */}
       <div className="px-5 pb-5 pt-3 flex items-center justify-between border-t border-outline-variant">
-        <a
-          className="font-mono text-[11px] text-primary hover:underline transition-colors flex items-center gap-1 font-medium"
-          href={project.liveUrl}
-        >
-          Lihat Demo <ExternalLink size={12} />
-        </a>
-        <a
-          className="font-mono text-[11px] text-on-surface-variant hover:text-on-surface transition-colors flex items-center gap-1"
-          href={project.sourceUrl}
-        >
-          Kode Sumber <Code size={12} />
-        </a>
+        {project.liveUrl && project.liveUrl !== '#' ? (
+          <a
+            className="font-mono text-[11px] text-primary hover:underline transition-colors flex items-center gap-1 font-medium"
+            href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Lihat Demo <ExternalLink size={12} />
+          </a>
+        ) : (
+          <span className="font-mono text-[11px] text-on-surface-variant/40 flex items-center gap-1 cursor-not-allowed">
+            Lihat Demo <ExternalLink size={12} />
+          </span>
+        )}
+        {project.sourceUrl && project.sourceUrl !== '#' ? (
+          <a
+            className="font-mono text-[11px] text-on-surface-variant hover:text-on-surface transition-colors flex items-center gap-1"
+            href={project.sourceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Kode Sumber <Code size={12} />
+          </a>
+        ) : (
+          <span className="font-mono text-[11px] text-on-surface-variant/40 flex items-center gap-1 cursor-not-allowed">
+            Kode Sumber <Code size={12} />
+          </span>
+        )}
       </div>
     </div>
   );
