@@ -10,7 +10,7 @@ const stagger = (i: number) => ({ '--i': i }) as CSSProperties;
 export default function Certifications() {
   const { certifications } = portfolioData;
   const watermarkRef = useParallax<HTMLSpanElement>(24);
-  const listRef = useReveal<HTMLOListElement>(0.15);
+  const gridRef = useReveal<HTMLOListElement>(0.15);
 
   return (
     <section
@@ -33,47 +33,52 @@ export default function Certifications() {
           </div>
         </div>
 
-        {/* Elevated surface container with crisp 1px hairline rows */}
-        <ol
-          ref={listRef}
-          onMouseMove={handleSpotlightMove}
-          className="surface-card divide-y divide-[var(--hairline)]"
-        >
+        {/* Creative 3-column architectural credential cards with corner ticks & giant index watermark */}
+        <ol ref={gridRef} className="grid gap-5 md:grid-cols-3">
           {certifications.map((cert, idx) => (
             <li
               key={cert.title}
               style={stagger(idx)}
-              className="reveal-stagger group relative grid gap-4 px-5 py-7 transition-colors duration-300 ease-out-expo hover:bg-[var(--surface-elevated-hover)] sm:px-7 md:grid-cols-12 md:items-start md:gap-8 md:py-8"
+              onMouseMove={handleSpotlightMove}
+              className="surface-card surface-card-lift reveal-stagger group relative flex flex-col justify-between p-6"
             >
+              {/* Subtle corner bracket ticks */}
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 left-0 w-0.5 origin-top scale-y-0 bg-primary transition-transform duration-300 ease-out-expo group-hover:scale-y-100"
+                className="pointer-events-none absolute left-0 top-0 h-3 w-3 rounded-tl-xl border-l border-t border-primary/0 transition-colors duration-300 group-hover:border-primary/60"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-0 right-0 h-3 w-3 rounded-br-xl border-b border-r border-primary/0 transition-colors duration-300 group-hover:border-primary/60"
               />
 
-              <div className="flex items-center justify-between gap-4 md:col-span-2 md:block">
-                <span className="meta inline-block transition-colors duration-200 group-hover:text-primary">
-                  {String(idx + 1).padStart(2, '0')}
-                </span>
-                <span className="meta inline-flex items-center rounded-lg border border-[var(--hairline)] bg-[var(--surface-pill)] px-2.5 py-1 md:hidden">
-                  {cert.date}
-                </span>
-              </div>
+              {/* Oversized faint index numeral */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute right-4 top-2 select-none font-display text-6xl font-bold leading-none tracking-tighter text-[var(--watermark)] transition-transform duration-500 ease-out-expo group-hover:-translate-y-1"
+              >
+                {String(idx + 1).padStart(2, '0')}
+              </span>
 
-              <div className="md:col-span-8">
-                <h3 className="font-display text-lg font-semibold leading-snug tracking-[-0.01em] text-on-surface transition-transform duration-300 ease-out-expo group-hover:translate-x-1 sm:text-xl">
+              <div>
+                <div className="relative z-10 flex items-center justify-between gap-2">
+                  <span className="meta inline-flex items-center rounded-lg border border-[var(--hairline)] bg-[var(--surface-pill)] px-2.5 py-1 text-on-surface transition-colors duration-200 group-hover:border-[var(--hairline-hover)] group-hover:text-primary">
+                    {cert.date}
+                  </span>
+                </div>
+
+                <h3 className="relative z-10 mt-5 font-display text-lg font-semibold leading-snug tracking-[-0.01em] text-on-surface">
                   {cert.title}
                 </h3>
-                <p className="mt-1.5 text-sm font-medium text-primary">{cert.issuer}</p>
-                <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-on-surface-variant">
-                  {cert.description}
+
+                <p className="relative z-10 mt-2 text-sm font-medium text-primary">
+                  {cert.issuer}
                 </p>
               </div>
 
-              <div className="hidden md:col-span-2 md:flex md:justify-end">
-                <span className="meta inline-flex items-center rounded-lg border border-[var(--hairline)] bg-[var(--surface-pill)] px-3 py-1.5 text-on-surface transition-colors duration-200 group-hover:border-[var(--hairline-hover)] group-hover:text-primary">
-                  {cert.date}
-                </span>
-              </div>
+              <p className="relative z-10 mt-5 border-t border-[var(--hairline)] pt-4 text-sm leading-relaxed text-on-surface-variant">
+                {cert.description}
+              </p>
             </li>
           ))}
         </ol>

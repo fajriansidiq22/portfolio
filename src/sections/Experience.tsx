@@ -33,49 +33,68 @@ export default function Experience() {
           </div>
         </div>
 
-        {/* Sleek vertical timeline + elevated surface cards */}
-        <ol
-          ref={timelineRef}
-          className="relative space-y-6 border-l border-[var(--hairline)] pl-6 sm:pl-9"
-        >
+        {/* Creative split-rail timeline: left date rail + interactive node + elevated card with watermark index */}
+        <ol ref={timelineRef} className="space-y-6">
           {experience.map((entry, idx) => (
             <li
               key={entry.company + entry.dateRange}
               style={stagger(idx)}
-              className="reveal-stagger relative"
+              className="reveal-stagger group relative grid gap-4 md:grid-cols-[12.5rem_1fr] md:gap-8"
             >
-              {/* Timeline node */}
-              <span
-                aria-hidden="true"
-                className={`absolute -left-[29px] top-7 size-2.5 rounded-full border sm:-left-[41px] ${
-                  idx === 0
-                    ? 'border-primary bg-primary'
-                    : 'border-[var(--hairline-hover)] bg-surface'
-                }`}
-              />
+              {/* Left date & timeline rail */}
+              <div className="relative flex items-center gap-3 md:flex-col md:items-end md:pt-6 md:text-right">
+                <span className="meta inline-flex items-center rounded-lg border border-[var(--hairline)] bg-[var(--surface-pill)] px-3 py-1.5 text-on-surface transition-colors duration-200 group-hover:border-[var(--hairline-hover)] group-hover:text-primary">
+                  {entry.dateRange}
+                </span>
 
+                {/* Vertical connector line on desktop */}
+                {idx < experience.length - 1 && (
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none hidden md:block md:mt-4 md:mr-3 md:h-full md:w-px md:bg-[var(--hairline)]"
+                  />
+                )}
+              </div>
+
+              {/* Right elevated card with interactive left node & watermark index */}
               <article
                 onMouseMove={handleSpotlightMove}
-                className="surface-card surface-card-lift p-6 sm:p-7"
+                className="surface-card surface-card-lift relative p-6 sm:p-7"
               >
-                <div className="flex flex-col gap-3 border-b border-[var(--hairline)] pb-4 sm:flex-row sm:items-start sm:justify-between">
-                  <div>
+                {/* Left accent bar on hover */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 left-0 w-0.5 origin-top scale-y-0 bg-primary transition-transform duration-300 ease-out-expo group-hover:scale-y-100"
+                />
+
+                {/* Oversized faint index numeral */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute right-5 top-3 select-none font-display text-6xl font-bold leading-none tracking-tighter text-[var(--watermark)] transition-transform duration-500 ease-out-expo group-hover:-translate-y-1"
+                >
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+
+                <div className="relative z-10 border-b border-[var(--hairline)] pb-4 pr-12">
+                  <div className="flex items-center gap-2.5">
+                    <span
+                      aria-hidden="true"
+                      className={`size-2 shrink-0 rounded-full transition-transform duration-300 group-hover:scale-125 ${
+                        idx === 0 ? 'bg-primary' : 'bg-[var(--hairline-hover)] group-hover:bg-primary'
+                      }`}
+                    />
                     <h3 className="font-display text-lg font-semibold leading-snug tracking-[-0.01em] text-on-surface sm:text-xl">
                       {entry.role}
                     </h3>
-                    <p className="mt-1 text-sm font-medium text-primary">{entry.company}</p>
                   </div>
-
-                  <span className="meta inline-flex shrink-0 self-start rounded-lg border border-[var(--hairline)] bg-[var(--surface-pill)] px-3 py-1.5 text-on-surface">
-                    {entry.dateRange}
-                  </span>
+                  <p className="mt-1.5 pl-4.5 text-sm font-medium text-primary">{entry.company}</p>
                 </div>
 
-                <p className="mt-4 max-w-3xl text-sm leading-relaxed text-on-surface-variant sm:text-base">
+                <p className="relative z-10 mt-4 max-w-3xl text-sm leading-relaxed text-on-surface-variant sm:text-base">
                   {entry.description}
                 </p>
 
-                <ul className="mt-5 flex flex-wrap gap-2">
+                <ul className="relative z-10 mt-5 flex flex-wrap gap-2">
                   {entry.techStack.map((tech) => (
                     <li key={tech} className="skill-pill">
                       {tech}

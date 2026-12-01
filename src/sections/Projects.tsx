@@ -1,3 +1,4 @@
+import type { CSSProperties, PointerEvent } from 'react';
 import { useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import ProjectRow from '../components/ProjectRow';
@@ -6,36 +7,35 @@ import { portfolioData } from '../data/portfolio';
 
 export default function Projects() {
   const { projects } = portfolioData;
-  const trackRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const dragStartX = useRef<number | null>(null);
 
   const goTo = (index: number) => {
-    const track = trackRef.current;
-    if (!track) return;
-    const clamped = Math.max(0, Math.min(projects.length - 1, index));
-    const slide = track.children[clamped] as HTMLElement | undefined;
-    if (!slide) return;
-    track.scrollTo({ left: slide.offsetLeft, behavior: 'smooth' });
-    setActiveIndex(clamped);
+    setActiveIndex(Math.max(0, Math.min(projects.length - 1, index)));
   };
 
-  const handleScroll = () => {
-    const track = trackRef.current;
-    if (!track) return;
-    const width = track.clientWidth || 1;
-    const idx = Math.round(track.scrollLeft / width);
-    if (idx !== activeIndex && idx >= 0 && idx < projects.length) {
-      setActiveIndex(idx);
-    }
+  const handlePointerDown = (e: PointerEvent<HTMLDivElement>) => {
+    dragStartX.current = e.clientX;
   };
+
+  const handlePointerUp = (e: PointerEvent<HTMLDivElement>) => {
+    if (dragStartX.current === null) return;
+    const delta = e.clientX - dragStartX.current;
+    dragStartX.current = null;
+    if (delta < -48) goTo(activeIndex + 1);
+    else if (delta > 48) goTo(activeIndex - 1);
+  };
+
+  const trackVars = {
+    '--active': activeIndex,
+  } as CSSProperties;
 
   return (
     <section
-      className="relative border-t border-[var(--hairline)] py-24 md:py-32"
+      className="relative overflow-hidden border-t border-[var(--hairline)] py-24 md:py-32"
       id="projects"
     >
       <div className="wrap">
-        {/* Minimalist header + horizontal slider controls */}
         <div className="flex flex-wrap items-end justify-between gap-4">
           <SectionHeading>Proyek Pilihan</SectionHeading>
 
@@ -65,43 +65,61 @@ export default function Projects() {
             </button>
           </div>
         </div>
+      </div>
 
-        {/* Horizontal scroll-snap track (swipe / trackpad / buttons) */}
+      {/* Peek carousel: prev/next slides appear as faint silhouettes on the edges */}
+      <div
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Daftar proyek pilihan"
+        onPointerDown={handlePointerDown}
+        onPointerUp={handlePointerUp}
+        onKeyDown={(e) => {
+          if (e.key === 'ArrowRight') goTo(activeIndex + 1);
+          if (e.key === 'ArrowLeft') goTo(activeIndex - 1);
+        }}
+        style={trackVars}
+        className="relative mx-auto mt-10 max-w-[90rem] overflow-hidden touch-pan-y [--slide-gap:1rem] [--slide-w:84%] sm:[--slide-gap:1.5rem] sm:[--slide-w:78%] lg:[--slide-gap:2rem] lg:[--slide-w:72%] [mask-image:linear-gradient(to_right,transparent,black_7%,black_93%,transparent)] [-webkit-mask-image:linear-gradient(to_right,transparent,black_7%,black_93%,transparent)]"
+      >
         <div
-          ref={trackRef}
-          onScroll={handleScroll}
-          role="region"
-          aria-roledescription="carousel"
-          aria-label="Daftar proyek pilihan"
-          className="no-scrollbar mt-10 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth"
+          className="flex items-stretch gap-[var(--slide-gap)] transition-transform duration-700 ease-out-expo will-change-transform"
+          style={{
+            transform:
+              'translate3d(calc((100% - var(--slide-w)) / 2 - var(--active) * (var(--slide-w) + var(--slide-gap))), 0, 0)',
+          }}
         >
           {projects.map((project, i) => (
-            <ProjectRow key={project.title} project={project} index={i} />
+            <ProjectRow
+              key={project.title}
+              project={project}
+              index={i}
+              isActive={i === activeIndex}
+              onSelect={() => goTo(i)}
+            />
           ))}
         </div>
+      </div>
 
-        {/* Minimalist progress indicators */}
-        <div className="mt-6 flex items-center justify-center gap-2">
-          {projects.map((project, i) => {
-            const isCurrent = i === activeIndex;
-            return (
-              <button
-                key={project.title}
-                type="button"
-                onClick={() => goTo(i)}
-                aria-label={`Tampilkan proyek ${i + 1}: ${project.title}`}
-                aria-current={isCurrent ? 'true' : undefined}
-                className="inline-flex min-h-8 items-center px-1"
-              >
-                <span
-                  className={`block h-1.5 rounded-full transition-[width,background-color] duration-300 ease-out-expo ${
-                    isCurrent ? 'w-8 bg-primary' : 'w-2.5 bg-[var(--hairline-hover)]'
-                  }`}
-                />
-              </button>
-            );
-          })}
-        </div>
+      <div className="wrap mt-7 flex items-center justify-center gap-2">
+        {projects.map((project, i) => {
+          const isCurrent = i === activeIndex;
+          return (
+            <button
+              key={project.title}
+              type="button"
+              onClick={() => goTo(i)}
+              aria-label={`Tampilkan proyek ${i + 1}: ${project.title}`}
+              aria-current={isCurrent ? 'true' : undefined}
+              className="inline-flex min-h-8 items-center px-1"
+            >
+              <span
+                className={`block h-1.5 rounded-full transition-[width,background-color] duration-300 ease-out-expo ${
+                  isCurrent ? 'w-8 bg-primary' : 'w-2.5 bg-[var(--hairline-hover)]'
+                }`}
+              />
+            </button>
+          );
+        })}
       </div>
     </section>
   );

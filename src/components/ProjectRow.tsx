@@ -8,9 +8,13 @@ const isUrl = (u: string) => u !== '' && u !== '#';
 export default function ProjectRow({
   project,
   index,
+  isActive,
+  onSelect,
 }: {
   project: Project;
   index: number;
+  isActive: boolean;
+  onSelect: () => void;
 }) {
   const [imgFailed, setImgFailed] = useState(false);
   const hasLive = isUrl(project.liveUrl);
@@ -37,12 +41,18 @@ export default function ProjectRow({
 
   return (
     <article
-      onMouseMove={handleSpotlightMove}
-      className="surface-card grid w-full shrink-0 snap-center items-center gap-6 p-4 sm:p-6 lg:grid-cols-12 lg:gap-10 lg:p-8"
+      onMouseMove={isActive ? handleSpotlightMove : undefined}
+      onClick={!isActive ? onSelect : undefined}
+      aria-hidden={!isActive}
+      className={`surface-card grid w-[var(--slide-w)] shrink-0 items-center gap-6 p-4 transition-[transform,opacity,filter,border-color,background-color] duration-700 ease-out-expo sm:p-6 lg:grid-cols-12 lg:gap-10 lg:p-8 ${
+        isActive
+          ? 'scale-100 opacity-100 blur-0'
+          : 'cursor-pointer scale-[0.92] opacity-25 blur-[1px] hover:opacity-45'
+      }`}
     >
       <div className={`lg:col-span-7 ${flip ? 'lg:order-2' : ''}`}>
         <div className="group overflow-hidden rounded-xl border border-[var(--hairline)] bg-surface-container">
-          {hasLive ? (
+          {hasLive && isActive ? (
             <a
               href={project.liveUrl}
               target="_blank"
@@ -86,6 +96,7 @@ export default function ProjectRow({
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
+              tabIndex={isActive ? 0 : -1}
               className="link-draw group/link inline-flex min-h-11 items-center gap-1.5 text-primary"
             >
               <span>Lihat demo</span>
@@ -102,6 +113,7 @@ export default function ProjectRow({
               href={project.sourceUrl}
               target="_blank"
               rel="noopener noreferrer"
+              tabIndex={isActive ? 0 : -1}
               className="link-draw inline-flex min-h-11 items-center text-on-surface hover:text-primary"
             >
               Kode sumber<span className="sr-only"> (tab baru)</span>

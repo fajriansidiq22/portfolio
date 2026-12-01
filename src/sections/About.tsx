@@ -14,32 +14,10 @@ export default function About() {
   return (
     <section className="border-t border-[var(--hairline)] py-24 md:py-32" id="about">
       <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-14">
-        {/* Sticky left rail: section title + elevated status/location card */}
+        {/* Sticky left rail: clean title */}
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-28">
             <SectionHeading>{about.headline}</SectionHeading>
-
-            <div
-              onMouseMove={handleSpotlightMove}
-              className="surface-card mt-8 p-5"
-            >
-              <dl className="divide-y divide-[var(--hairline)]">
-                <div className="pb-4">
-                  <dt className="meta">Status</dt>
-                  <dd className="mt-1.5 flex items-center gap-2.5 text-sm font-medium text-on-surface">
-                    <span
-                      aria-hidden="true"
-                      className="size-2 shrink-0 rounded-full bg-primary"
-                    />
-                    <span>{about.status}</span>
-                  </dd>
-                </div>
-                <div className="pt-4">
-                  <dt className="meta">Lokasi</dt>
-                  <dd className="mt-1.5 text-sm font-medium text-on-surface">{about.location}</dd>
-                </div>
-              </dl>
-            </div>
           </div>
         </div>
 
