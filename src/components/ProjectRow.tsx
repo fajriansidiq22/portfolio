@@ -1,12 +1,21 @@
 import { useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import type { Project } from '../data/portfolio';
+import { handleSpotlightMove } from '../hooks/useSpotlight';
 
 const isUrl = (u: string) => u !== '' && u !== '#';
 
-export default function ProjectRow({ project, flip }: { project: Project; flip: boolean }) {
+export default function ProjectRow({
+  project,
+  index,
+}: {
+  project: Project;
+  index: number;
+}) {
   const [imgFailed, setImgFailed] = useState(false);
   const hasLive = isUrl(project.liveUrl);
   const hasSource = isUrl(project.sourceUrl);
+  const flip = index % 2 === 1;
 
   const media =
     project.image && !imgFailed ? (
@@ -27,9 +36,12 @@ export default function ProjectRow({ project, flip }: { project: Project; flip: 
     );
 
   return (
-    <article className="grid items-center gap-8 lg:grid-cols-12 lg:gap-14">
+    <article
+      onMouseMove={handleSpotlightMove}
+      className="surface-card grid w-full shrink-0 snap-center items-center gap-6 p-4 sm:p-6 lg:grid-cols-12 lg:gap-10 lg:p-8"
+    >
       <div className={`lg:col-span-7 ${flip ? 'lg:order-2' : ''}`}>
-        <div className="group overflow-hidden rounded-xl border border-outline-variant bg-surface-container">
+        <div className="group overflow-hidden rounded-xl border border-[var(--hairline)] bg-surface-container">
           {hasLive ? (
             <a
               href={project.liveUrl}
@@ -47,29 +59,42 @@ export default function ProjectRow({ project, flip }: { project: Project; flip: 
       </div>
 
       <div className={`lg:col-span-5 ${flip ? 'lg:order-1' : ''}`}>
-        <p className="meta">{project.field}</p>
-        <h3 className="mt-3 text-2xl font-semibold leading-tight tracking-[-0.02em] text-on-surface md:text-3xl">
+        <div className="flex items-center justify-between gap-3">
+          <p className="meta">{project.field}</p>
+          <span className="meta">{String(index + 1).padStart(2, '0')}</span>
+        </div>
+
+        <h3 className="mt-3 font-display text-2xl font-semibold leading-tight tracking-[-0.02em] text-on-surface md:text-[1.75rem]">
           {project.title}
         </h3>
-        <p className="mt-4 text-on-surface-variant">{project.description}</p>
 
-        <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-1">
+        <p className="mt-3.5 text-sm leading-relaxed text-on-surface-variant sm:text-base">
+          {project.description}
+        </p>
+
+        <ul className="mt-5 flex flex-wrap gap-2">
           {project.tags.map((tag) => (
-            <li key={tag} className="meta">
+            <li key={tag} className="skill-pill text-xs">
               {tag}
             </li>
           ))}
         </ul>
 
-        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-1 text-sm font-semibold">
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[var(--hairline)] pt-5 text-sm font-semibold">
           {hasLive && (
             <a
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="link-draw inline-flex min-h-11 items-center text-primary"
+              className="link-draw group/link inline-flex min-h-11 items-center gap-1.5 text-primary"
             >
-              Lihat demo<span className="sr-only"> (tab baru)</span>
+              <span>Lihat demo</span>
+              <ArrowUpRight
+                size={15}
+                aria-hidden="true"
+                className="transition-transform duration-200 ease-out-expo group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+              />
+              <span className="sr-only"> (tab baru)</span>
             </a>
           )}
           {hasSource && (

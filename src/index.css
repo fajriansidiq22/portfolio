@@ -200,6 +200,15 @@
   -webkit-hyphens: auto;
 }
 
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 .meta {
   font-family: var(--font-mono);
   font-size: 0.75rem;
