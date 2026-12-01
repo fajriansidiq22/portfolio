@@ -83,15 +83,9 @@ export default function Header() {
       <div className="wrap flex h-16 items-center justify-between gap-4">
         <a
           href="#home"
-          className="inline-flex items-center gap-2.5 font-display text-base font-semibold tracking-tight text-on-surface transition-colors duration-200 hover:text-primary"
+          className="font-display text-base font-semibold tracking-tight text-on-surface transition-colors duration-200 hover:text-primary"
         >
-          <span
-            aria-hidden="true"
-            className="grid size-7 place-items-center rounded-lg border border-[var(--hairline)] bg-[var(--surface-elevated)] font-mono text-[11px] font-medium text-primary"
-          >
-            FS
-          </span>
-          <span>{personal.name}</span>
+          {personal.name}
         </a>
 
         <nav
