@@ -37,11 +37,7 @@ export default function About() {
         {/* Full-width bio surface + 2x2 structured tech stack grid */}
         <div className="flex flex-col gap-6">
           <div onMouseMove={handleSpotlightMove} className="surface-card p-6 sm:p-8">
-            <p className="max-w-[44ch] font-display text-xl font-semibold leading-snug tracking-[-0.015em] text-on-surface sm:text-2xl">
-              {about.intro}
-            </p>
-
-            <figure className="mt-6 flex gap-3.5 rounded-lg border border-[var(--hairline)] bg-[var(--surface-pill)] p-4">
+            <figure className="flex gap-3.5 rounded-lg border border-[var(--hairline)] bg-[var(--surface-pill)] p-4">
               <Quote size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-primary" />
               <blockquote className="text-sm italic leading-relaxed text-on-surface-variant">
                 {about.quote}

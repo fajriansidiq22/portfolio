@@ -47,12 +47,10 @@ export interface PortfolioData {
     name: string;
     displayName: string;
     roles: string[];
-    heroBio: string;
   };
   nav: NavLink[];
   about: {
     headline: string;
-    intro: string;
     quote: string;
     body: string;
     status: string;
@@ -82,8 +80,6 @@ export const portfolioData: PortfolioData = {
     name: 'fajriansidiq',
     displayName: 'Muhammad Fajrian Sidiq',
     roles: ['Web Developer', 'UI/UX Designer', 'Data Analyst', 'Data Visualization'],
-    heroBio:
-      'Lulusan Sistem Informasi Institut Teknologi Kalimantan. Saya mengerjakan pengembangan web, desain UI/UX, dan visualisasi data, dari prototipe Figma sampai aplikasi Laravel dan React.',
   },
 
   nav: [
@@ -97,8 +93,6 @@ export const portfolioData: PortfolioData = {
 
   about: {
     headline: 'Profil & Tech Stack',
-    intro:
-      'Lulusan Sistem Informasi Institut Teknologi Kalimantan (ITK) dengan minat pada pengembangan web, desain UI/UX, dan visualisasi data.',
     quote:
       'Saya tertarik merancang dan mengembangkan solusi digital yang fungsional, ramah pengguna, dan sesuai kebutuhan pengguna.',
     body:
