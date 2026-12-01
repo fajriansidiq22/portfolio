@@ -11,7 +11,8 @@ const stagger = (i: number) => ({ '--i': i }) as CSSProperties;
 export default function About() {
   const { about, skills } = portfolioData;
   const watermarkRef = useParallax<HTMLSpanElement>(24);
-  const gridRef = useReveal<HTMLDivElement>(0.15);
+  const bioRef = useReveal<HTMLDivElement>(0.08);
+  const gridRef = useReveal<HTMLDivElement>(0.08);
 
   return (
     <section
@@ -36,7 +37,11 @@ export default function About() {
 
         {/* Full-width bio surface + 2x2 structured tech stack grid */}
         <div className="flex flex-col gap-6">
-          <div onMouseMove={handleSpotlightMove} className="surface-card p-6 sm:p-8">
+          <div
+            ref={bioRef}
+            onMouseMove={handleSpotlightMove}
+            className="surface-card reveal-stagger p-6 sm:p-8"
+          >
             <figure className="flex gap-3.5 rounded-lg border border-[var(--hairline)] bg-[var(--surface-pill)] p-4">
               <Quote size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-primary" />
               <blockquote className="text-sm italic leading-relaxed text-on-surface-variant">

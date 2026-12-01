@@ -1,7 +1,9 @@
 import { portfolioData } from '../data/portfolio';
+import { useReveal } from '../hooks/useReveal';
 
 export default function Footer() {
   const { footer, contact, nav } = portfolioData;
+  const ref = useReveal<HTMLDivElement>(0.05);
   const links = [
     nav[0],
     nav[1],
@@ -10,8 +12,11 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="relative z-10 border-t border-outline-variant">
-      <div className="wrap flex flex-col gap-6 py-10 md:flex-row md:items-end md:justify-between">
+    <footer className="relative z-10 border-t border-[var(--hairline)]">
+      <div
+        ref={ref}
+        className="wrap reveal-stagger flex flex-col gap-6 py-10 md:flex-row md:items-end md:justify-between"
+      >
         <div>
           <p className="text-sm text-on-surface">{footer.location}</p>
           <p className="mt-1 text-sm text-on-surface-variant">{footer.copyright}</p>

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 
 /** Menambahkan kelas `is-in` sekali saat elemen masuk viewport. */
-export function useReveal<T extends HTMLElement>(threshold = 0.2) {
+export function useReveal<T extends HTMLElement>(threshold = 0.08) {
   const ref = useRef<T>(null);
 
   useEffect(() => {
@@ -20,7 +20,7 @@ export function useReveal<T extends HTMLElement>(threshold = 0.2) {
           io.disconnect();
         }
       },
-      { threshold, rootMargin: '0px 0px -6% 0px' },
+      { threshold, rootMargin: '0px 0px -4% 0px' },
     );
     io.observe(el);
     return () => io.disconnect();

@@ -1,9 +1,12 @@
 import { useState } from 'react';
-import type { FormEvent } from 'react';
+import type { CSSProperties, FormEvent } from 'react';
 import { Send } from 'lucide-react';
 import SectionHeading from '../components/SectionHeading';
 import { portfolioData } from '../data/portfolio';
+import { useReveal } from '../hooks/useReveal';
 import { handleSpotlightMove } from '../hooks/useSpotlight';
+
+const stagger = (i: number) => ({ '--i': i }) as CSSProperties;
 
 type Status = 'idle' | 'opened' | 'error';
 
@@ -13,6 +16,7 @@ const field =
 export default function Contact() {
   const { contact } = portfolioData;
   const [status, setStatus] = useState<Status>('idle');
+  const sectionRef = useReveal<HTMLDivElement>(0.08);
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -34,14 +38,20 @@ export default function Contact() {
 
   return (
     <section className="border-t border-[var(--hairline)] py-24 md:py-32" id="contact">
-      <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-14">
+      <div ref={sectionRef} className="wrap grid gap-12 lg:grid-cols-12 lg:gap-14">
         <div className="lg:col-span-5">
           <SectionHeading>Kontak & Kolaborasi</SectionHeading>
-          <p className="mt-5 max-w-[42ch] text-base leading-relaxed text-on-surface-variant sm:text-lg">
+          <p
+            style={stagger(0)}
+            className="reveal-stagger mt-5 max-w-[42ch] text-base leading-relaxed text-on-surface-variant sm:text-lg"
+          >
             {contact.intro}
           </p>
 
-          <dl className="mt-9 divide-y divide-[var(--hairline)] border-y border-[var(--hairline)]">
+          <dl
+            style={stagger(1)}
+            className="reveal-stagger mt-9 divide-y divide-[var(--hairline)] border-y border-[var(--hairline)]"
+          >
             <div className="grid gap-1 py-4 sm:grid-cols-[6rem_1fr] sm:gap-4">
               <dt className="meta sm:pt-1">Email</dt>
               <dd>
@@ -91,7 +101,7 @@ export default function Contact() {
           </dl>
         </div>
 
-        <div className="lg:col-span-6 lg:col-start-7">
+        <div style={stagger(2)} className="reveal-stagger lg:col-span-6 lg:col-start-7">
           <form
             onMouseMove={handleSpotlightMove}
             className="surface-card flex flex-col gap-5 p-6 sm:p-8"

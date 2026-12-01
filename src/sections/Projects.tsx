@@ -4,11 +4,13 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import ProjectRow from '../components/ProjectRow';
 import SectionHeading from '../components/SectionHeading';
 import { portfolioData } from '../data/portfolio';
+import { useReveal } from '../hooks/useReveal';
 
 export default function Projects() {
   const { projects } = portfolioData;
   const [activeIndex, setActiveIndex] = useState(0);
   const dragStartX = useRef<number | null>(null);
+  const revealRef = useReveal<HTMLDivElement>(0.08);
 
   const goTo = (index: number) => {
     setActiveIndex(Math.max(0, Math.min(projects.length - 1, index)));
@@ -69,6 +71,7 @@ export default function Projects() {
 
       {/* Peek carousel: prev/next slides appear as faint silhouettes on the edges */}
       <div
+        ref={revealRef}
         role="region"
         aria-roledescription="carousel"
         aria-label="Daftar proyek pilihan"
@@ -79,7 +82,7 @@ export default function Projects() {
           if (e.key === 'ArrowLeft') goTo(activeIndex - 1);
         }}
         style={trackVars}
-        className="relative mx-auto mt-10 max-w-[90rem] overflow-hidden touch-pan-y [--slide-gap:1rem] [--slide-w:84%] sm:[--slide-gap:1.5rem] sm:[--slide-w:78%] lg:[--slide-gap:2rem] lg:[--slide-w:72%] [mask-image:linear-gradient(to_right,transparent,black_7%,black_93%,transparent)] [-webkit-mask-image:linear-gradient(to_right,transparent,black_7%,black_93%,transparent)]"
+        className="reveal-stagger relative mx-auto mt-10 max-w-[90rem] overflow-hidden touch-pan-y [--slide-gap:1rem] [--slide-w:84%] sm:[--slide-gap:1.5rem] sm:[--slide-w:78%] lg:[--slide-gap:2rem] lg:[--slide-w:72%] [mask-image:linear-gradient(to_right,transparent,black_7%,black_93%,transparent)] [-webkit-mask-image:linear-gradient(to_right,transparent,black_7%,black_93%,transparent)]"
       >
         <div
           className="flex items-stretch gap-[var(--slide-gap)] transition-transform duration-700 ease-out-expo will-change-transform"
