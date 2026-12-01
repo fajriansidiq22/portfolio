@@ -1,50 +1,103 @@
+import type { CSSProperties } from 'react';
 import SectionHeading from '../components/SectionHeading';
 import { portfolioData } from '../data/portfolio';
+import { useParallax } from '../hooks/useParallax';
+import { useReveal } from '../hooks/useReveal';
+
+const stagger = (i: number) => ({ '--i': i }) as CSSProperties;
 
 export default function Education() {
-  const { education, certifications } = portfolioData;
+  const { education } = portfolioData;
+  const watermarkRef = useParallax<HTMLSpanElement>(26);
+  const listRef = useReveal<HTMLDivElement>(0.15);
 
   return (
-    <section className="border-t border-outline-variant py-20 md:py-28" id="education">
-      <div className="wrap grid gap-14 lg:grid-cols-12 lg:gap-16">
-        <div className="lg:col-span-5">
-          <SectionHeading>Pendidikan & Sertifikat</SectionHeading>
+    <section
+      className="relative overflow-hidden border-t border-[var(--hairline)] py-24 md:py-36"
+      id="education"
+    >
+      <div className="wrap relative">
+        {/* Section header backed by oversized low-opacity parallax watermark */}
+        <div className="relative pb-10 pt-4 md:pb-14 md:pt-8">
+          <span
+            ref={watermarkRef}
+            aria-hidden="true"
+            className="pointer-events-none select-none font-display text-[clamp(3.75rem,13vw,9.5rem)] font-bold leading-none tracking-[-0.04em] text-[var(--watermark)] absolute -top-2 left-0 whitespace-nowrap will-change-transform md:-top-6"
+          >
+            PENDIDIKAN
+          </span>
 
-          <div className="mt-10">
-            <p className="meta">Pendidikan</p>
-            <h3 className="mt-3 text-2xl font-semibold leading-tight tracking-[-0.015em] text-on-surface">
-              {education.program}
-            </h3>
-            <p className="mt-2 text-on-surface">
-              {education.degree} <span className="meta">({education.dateRange})</span>
-            </p>
-            <p className="mt-4 max-w-prose text-on-surface-variant">{education.description}</p>
-
-            <dl className="mt-6 divide-y divide-outline-variant border-y border-outline-variant text-sm">
-              {education.details.map((d) => (
-                <div key={d.label} className="flex justify-between gap-6 py-3">
-                  <dt className="text-on-surface-variant">{d.label}</dt>
-                  <dd className="text-right font-medium text-on-surface">{d.value}</dd>
-                </div>
-              ))}
-            </dl>
+          <div className="relative z-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <SectionHeading>Pendidikan</SectionHeading>
+            <p className="meta">{education.degree}</p>
           </div>
         </div>
 
-        <div className="lg:col-span-6 lg:col-start-7">
-          <h3 className="meta">Pelatihan & Certifications</h3>
-          <ol className="mt-4 divide-y divide-outline-variant border-y border-outline-variant">
-            {certifications.map((cert) => (
-              <li key={cert.title} className="grid gap-1 py-5 sm:grid-cols-[5rem_1fr] sm:gap-6">
-                <span className="meta pt-1">{cert.date}</span>
-                <div>
-                  <h4 className="font-semibold leading-snug text-on-surface">{cert.title}</h4>
-                  <p className="mt-1 text-sm text-on-surface">{cert.issuer}</p>
-                  <p className="mt-2 text-sm text-on-surface-variant">{cert.description}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+        {/* Full-width editorial horizontal rows separated by crisp 1px hairlines */}
+        <div
+          ref={listRef}
+          className="border-y border-[var(--hairline)] divide-y divide-[var(--hairline)]"
+        >
+          {/* Row 01: Prominent institution & degree hierarchy */}
+          <article
+            style={stagger(0)}
+            className="reveal-stagger group relative grid gap-4 px-4 py-8 transition-colors duration-300 ease-out-expo hover:bg-[var(--surface-elevated)] sm:px-6 md:grid-cols-12 md:items-start md:gap-8 md:py-10"
+          >
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 left-0 w-0.5 origin-top scale-y-0 bg-primary transition-transform duration-300 ease-out-expo group-hover:scale-y-100"
+            />
+
+            <div className="md:col-span-2">
+              <span className="meta inline-block transition-colors duration-200 group-hover:text-primary">
+                01
+              </span>
+            </div>
+
+            <div className="md:col-span-8">
+              <h3 className="text-2xl font-semibold leading-tight tracking-[-0.02em] text-on-surface transition-transform duration-300 ease-out-expo group-hover:translate-x-1 md:text-3xl">
+                {education.program}
+              </h3>
+              <p className="mt-2 font-medium text-primary">{education.degree}</p>
+              <p className="mt-3 max-w-2xl text-on-surface-variant">{education.description}</p>
+            </div>
+
+            <div className="flex md:col-span-2 md:justify-end">
+              <span className="meta inline-flex items-center rounded-lg border border-[var(--hairline)] bg-[var(--surface-pill)] px-3 py-1.5 text-on-surface transition-colors duration-200 group-hover:border-[var(--hairline-hover)] group-hover:text-primary">
+                {education.dateRange}
+              </span>
+            </div>
+          </article>
+
+          {/* Rows 02+: Concise architectural detail rows from education.details */}
+          {education.details.map((detail, idx) => (
+            <div
+              key={detail.label}
+              style={stagger(idx + 1)}
+              className="reveal-stagger group relative grid gap-3 px-4 py-6 transition-colors duration-300 ease-out-expo hover:bg-[var(--surface-elevated)] sm:px-6 md:grid-cols-12 md:items-center md:gap-8"
+            >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 left-0 w-0.5 origin-top scale-y-0 bg-primary transition-transform duration-300 ease-out-expo group-hover:scale-y-100"
+              />
+
+              <div className="md:col-span-2">
+                <span className="meta inline-block transition-colors duration-200 group-hover:text-primary">
+                  {String(idx + 2).padStart(2, '0')}
+                </span>
+              </div>
+
+              <div className="md:col-span-7">
+                <p className="font-display text-lg font-medium text-on-surface transition-transform duration-300 ease-out-expo group-hover:translate-x-1 md:text-xl">
+                  {detail.value}
+                </p>
+              </div>
+
+              <div className="md:col-span-3 md:text-right">
+                <span className="meta">{detail.label}</span>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
