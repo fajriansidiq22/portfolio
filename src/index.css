@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* ── Tailwind v4 Theme Tokens ── */
+/* ── Tailwind v4 theme tokens ── */
 @theme {
   --color-background: var(--bg);
   --color-surface: var(--surface);
@@ -21,25 +21,30 @@
 
   --color-secondary: var(--secondary);
 
-  /* 3 Consistent Text Colors */
-  --color-on-surface: var(--on-surface);                 /* Color 1: Primary heading/text */
-  --color-on-surface-variant: var(--on-surface-variant); /* Color 2: Muted / secondary text */
-  /* Color 3 is --color-primary (Accent) */
+  /* Teks: on-surface (utama), on-surface-variant (sekunder), primary (aksen, hanya untuk interaksi) */
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-variant: var(--on-surface-variant);
 
   --color-outline: var(--outline);
   --color-outline-variant: var(--outline-variant);
 
-  --font-sans: 'Inter', sans-serif;
-  --font-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+  /* Bricolage untuk judul (bentuk huruf berkarakter), Instrument Sans untuk isi, DM Mono hanya untuk metadata */
+  --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Instrument Sans', ui-sans-serif, sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, 'SF Mono', monospace;
 
+  /* Skala radius: tag 4, kontrol 8, media 12 */
   --radius: 0.25rem;
   --radius-lg: 0.5rem;
   --radius-xl: 0.75rem;
   --radius-2xl: 1rem;
   --radius-full: 9999px;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-/* ── Light Mode Tokens (Clean Cosmic Starlight) ── */
+/* ── Mode terang ── */
 :root {
   --bg: #f8fafc;
   --surface: #ffffff;
@@ -52,23 +57,27 @@
   --surface-highest: #cbd5e1;
   --surface-variant: #e2e8f0;
 
-  --primary: #0284c7;
+  /* Aksen digelapkan sedikit agar teks kecil dan tombol lolos kontras AA (5.9:1) */
+  --primary: #0369a1;
   --primary-container: #e0f2fe;
-  --primary-fixed: #0369a1;
+  --primary-fixed: #075985;
   --primary-fixed-dim: #0284c7;
   --on-primary: #ffffff;
 
   --secondary: #0d9488;
 
-  /* 3 Consistent Text Colors in Light Mode */
-  --on-surface: #0f172a;           /* Color 1: Deep Navy / Almost Black */
-  --on-surface-variant: #64748b;   /* Color 2: Balanced Slate Muted */
+  --on-surface: #0f172a;
+  --on-surface-variant: #536176;
 
   --outline: #94a3b8;
-  --outline-variant: rgba(15, 23, 42, 0.08);
+  --outline-variant: rgba(15, 23, 42, 0.12);
+
+  --star: rgba(15, 23, 42, 0.16);
+  --star-dim: rgba(15, 23, 42, 0.08);
+  --comet: rgba(3, 105, 161, 0.75);
 }
 
-/* ── Dark Mode Tokens (Deep Galaxy Space) ── */
+/* ── Mode gelap ── */
 .dark {
   --bg: #051424;
   --surface: #051424;
@@ -89,18 +98,24 @@
 
   --secondary: #2dd4bf;
 
-  /* 3 Consistent Text Colors in Dark Mode */
-  --on-surface: #f8fafc;           /* Color 1: Crisp Clean White */
-  --on-surface-variant: #94a3b8;   /* Color 2: Legible Slate Gray */
+  --on-surface: #f8fafc;
+  --on-surface-variant: #94a3b8;
 
   --outline: #64748b;
-  --outline-variant: rgba(255, 255, 255, 0.08);
+  --outline-variant: rgba(255, 255, 255, 0.1);
+
+  --star: rgba(226, 238, 255, 0.6);
+  --star-dim: rgba(226, 238, 255, 0.3);
+  --comet: rgba(125, 211, 252, 0.9);
 }
 
-/* ── Base Styles ── */
+/* ── Dasar ── */
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
   }
 
   html,
@@ -113,18 +128,22 @@
     overscroll-behavior: none;
     background-color: var(--color-background);
     color: var(--color-on-surface);
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    transition: background-color 0.3s ease, color 0.3s ease;
   }
 
-  main > :first-child {
-    margin-top: 0 !important;
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
   }
 
-  main > :last-child {
-    margin-bottom: 0 !important;
+  p {
+    text-wrap: pretty;
   }
 
   ::selection {
@@ -132,25 +151,181 @@
     color: var(--color-on-primary);
   }
 
-  ::-webkit-scrollbar {
-    width: 6px;
+  /* Semua kontrol aktif terlihat bisa diklik */
+  a[href],
+  button:not(:disabled),
+  summary,
+  select,
+  label[for],
+  [role='button'] {
+    cursor: pointer;
   }
 
-  ::-webkit-scrollbar-track {
-    background: transparent;
+  button:disabled {
+    cursor: not-allowed;
   }
 
-  ::-webkit-scrollbar-thumb {
-    background: rgba(148, 163, 184, 0.2);
-    border-radius: 9999px;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background: rgba(148, 163, 184, 0.4);
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+    border-radius: var(--radius);
   }
 }
 
-/* ── Falling Comets Animation (Smooth & Subtle) ── */
+/* ── Komponen kecil yang dipakai berulang ── */
+.wrap {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2rem);
+}
+
+/* Teks rata kanan-kiri tanpa sungai kata: butuh lang="id" di <html> */
+.prose-justify {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+/* Metadata: tanggal, tag, ID. Satu-satunya tempat monospace dipakai */
+.meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  color: var(--color-on-surface-variant);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid transparent;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  transition:
+    background-color 200ms var(--ease-out-expo),
+    border-color 200ms var(--ease-out-expo),
+    color 200ms var(--ease-out-expo),
+    transform 140ms var(--ease-spring);
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-fixed);
+}
+
+.btn-ghost {
+  border-color: color-mix(in srgb, var(--color-on-surface) 24%, transparent);
+  color: var(--color-on-surface);
+}
+
+.btn-ghost:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+/* Tautan teks: garis bawah digambar dari kiri saat hover atau fokus */
+.link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0 1px;
+  transition:
+    background-size 240ms var(--ease-out-expo),
+    color 200ms var(--ease-out-expo);
+}
+
+.link-draw:hover,
+.link-draw:focus-visible {
+  background-size: 100% 1px;
+}
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 0.75rem;
+  z-index: 100;
+  padding: 0.5rem 0.875rem;
+  border-radius: var(--radius-lg);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transform: translateY(-200%);
+  transition: transform 200ms var(--ease-out-expo);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
+
+/* ── Gerak: teks naik dari balik topeng, sekali, cepat ── */
+.mask-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.mask-line > span {
+  display: block;
+  transform: translateY(108%);
+  transition: transform 800ms var(--ease-out-expo);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+
+.is-in .mask-line > span,
+.mask-line.is-in > span {
+  transform: none;
+}
+
+.fade-in {
+  opacity: 0;
+  transition: opacity 700ms var(--ease-out-expo);
+  transition-delay: var(--d, 280ms);
+}
+
+.is-in .fade-in,
+.fade-in.is-in {
+  opacity: 1;
+}
+
+/* ── Latar: bintang jarang yang diam, bukan pola titik ── */
+.starfield {
+  background-repeat: no-repeat;
+  background-image:
+    radial-gradient(circle at 7% 12%, var(--star) 0, var(--star) 1.2px, transparent 1.8px),
+    radial-gradient(circle at 14% 41%, var(--star-dim) 0, var(--star-dim) 0.9px, transparent 1.4px),
+    radial-gradient(circle at 22% 78%, var(--star) 0, var(--star) 0.9px, transparent 1.4px),
+    radial-gradient(circle at 31% 23%, var(--star-dim) 0, var(--star-dim) 0.9px, transparent 1.4px),
+    radial-gradient(circle at 38% 62%, var(--star) 0, var(--star) 1.4px, transparent 2px),
+    radial-gradient(circle at 46% 9%, var(--star-dim) 0, var(--star-dim) 0.9px, transparent 1.4px),
+    radial-gradient(circle at 53% 47%, var(--star-dim) 0, var(--star-dim) 0.9px, transparent 1.4px),
+    radial-gradient(circle at 61% 86%, var(--star) 0, var(--star) 1.1px, transparent 1.7px),
+    radial-gradient(circle at 68% 31%, var(--star) 0, var(--star) 0.9px, transparent 1.4px),
+    radial-gradient(circle at 74% 68%, var(--star-dim) 0, var(--star-dim) 0.9px, transparent 1.4px),
+    radial-gradient(circle at 83% 15%, var(--star) 0, var(--star) 1.3px, transparent 1.9px),
+    radial-gradient(circle at 88% 52%, var(--star-dim) 0, var(--star-dim) 0.9px, transparent 1.4px),
+    radial-gradient(circle at 93% 81%, var(--star) 0, var(--star) 0.9px, transparent 1.4px),
+    radial-gradient(circle at 27% 94%, var(--star-dim) 0, var(--star-dim) 0.9px, transparent 1.4px),
+    radial-gradient(circle at 58% 66%, var(--star-dim) 0, var(--star-dim) 0.8px, transparent 1.3px),
+    radial-gradient(circle at 3% 66%, var(--star) 0, var(--star) 0.9px, transparent 1.4px);
+}
+
+/* ── Komet: ekor gradien biasa, tanpa filter ── */
 @keyframes shootingComet {
   0% {
     transform: translate3d(0, 0, 0) rotate(-38deg);
@@ -172,11 +347,11 @@
 .comet-trail {
   position: absolute;
   width: 130px;
-  height: 2px;
-  background: linear-gradient(to right, rgba(56, 189, 248, 1), rgba(56, 189, 248, 0.3), transparent);
+  height: 1.5px;
+  background: linear-gradient(to right, var(--comet), transparent);
   border-radius: 9999px;
-  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.7));
   animation: shootingComet ease-out infinite;
+  will-change: transform, opacity;
   pointer-events: none;
   opacity: 0;
 }
@@ -186,74 +361,38 @@
   position: absolute;
   left: 0;
   top: 50%;
+  width: 3px;
+  height: 3px;
   transform: translateY(-50%);
-  width: 4px;
-  height: 4px;
-  background: #ffffff;
   border-radius: 50%;
-  box-shadow: 0 0 6px 2px rgba(255, 255, 255, 0.9), 0 0 12px 3px rgba(56, 189, 248, 0.8);
+  background: var(--comet);
 }
 
-/* ── Typewriter Cursor Blink ── */
-@keyframes cursorBlink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
-
-.animate-cursor {
-  animation: cursorBlink 0.8s infinite;
-}
-
-/* ── Falling Comets Animation (Smooth & Subtle) ── */
-@keyframes shootingComet {
-  0% {
-    transform: translate3d(0, 0, 0) rotate(-38deg);
-    opacity: 0;
+/* ── Hormati preferensi kurangi gerak ── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-  1.5% {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .mask-line > span {
+    transform: none;
+  }
+
+  .fade-in {
     opacity: 1;
   }
-  14% {
-    transform: translate3d(-1100px, 860px, 0) rotate(-38deg);
-    opacity: 0;
+
+  .comet-trail {
+    display: none;
   }
-  100% {
-    transform: translate3d(-1100px, 860px, 0) rotate(-38deg);
-    opacity: 0;
-  }
-}
-
-.comet-trail {
-  position: absolute;
-  width: 130px;
-  height: 2px;
-  background: linear-gradient(to right, rgba(56, 189, 248, 1), rgba(56, 189, 248, 0.3), transparent);
-  border-radius: 9999px;
-  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.7));
-  animation: shootingComet ease-out infinite;
-  pointer-events: none;
-  opacity: 0;
-}
-
-.comet-trail::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 4px;
-  height: 4px;
-  background: #ffffff;
-  border-radius: 50%;
-  box-shadow: 0 0 6px 2px rgba(255, 255, 255, 0.9), 0 0 12px 3px rgba(56, 189, 248, 0.8);
-}
-
-/* ── Typewriter Cursor Blink ── */
-@keyframes cursorBlink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
-
-.animate-cursor {
-  animation: cursorBlink 0.8s infinite;
 }

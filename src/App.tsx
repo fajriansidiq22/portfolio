@@ -13,18 +13,19 @@ import Footer from './sections/Footer';
 export default function App() {
   return (
     <ThemeProvider>
-      <div className="min-h-screen bg-background text-on-surface transition-colors duration-300">
+      <div className="min-h-screen bg-background text-on-surface">
+        <a className="skip-link" href="#main">
+          Lewati ke konten
+        </a>
         <CosmicBackground />
         <Header />
-        <main className="relative z-10 w-full pt-16 bg-transparent min-h-[calc(100vh-16rem)]">
-          <div className="flex flex-col w-full">
-            <Hero />
-            <About />
-            <Education />
-            <Experience />
-            <Projects />
-            <Contact />
-          </div>
+        <main id="main" tabIndex={-1} className="relative z-10 focus:outline-none">
+          <Hero />
+          <About />
+          <Education />
+          <Experience />
+          <Projects />
+          <Contact />
         </main>
         <Footer />
         <Analytics />

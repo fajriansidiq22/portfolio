@@ -1,70 +1,39 @@
+import SectionHeading from '../components/SectionHeading';
 import { portfolioData } from '../data/portfolio';
-import SectionLabel from '../components/SectionLabel';
 
 export default function Experience() {
   const { experience } = portfolioData;
 
   return (
-    <section className="relative w-full py-24" id="experience">
-      <div className="max-w-[1200px] mx-auto px-4 lg:px-8">
-        {/* Section header */}
-        <div className="text-center mb-14">
-          <SectionLabel number="04" text="Riwayat Karir" />
-          <h2 className="text-3xl md:text-4xl font-bold text-on-surface mt-4 tracking-tight">
-            Pengalaman &amp; Kontribusi
-          </h2>
-          <p className="text-sm text-on-surface-variant mt-3 max-w-lg mx-auto">
-            Perjalanan karir, peran profesional, magang, dan kontribusi proyek nyata.
-          </p>
-        </div>
+    <section className="border-t border-outline-variant py-24 md:py-32" id="experience">
+      <div className="wrap">
+        <SectionHeading>Pengalaman & Kontribusi</SectionHeading>
 
-        {/* Timeline */}
-        <div className="relative max-w-3xl mx-auto">
-          {/* Vertical line */}
-          <div className="absolute left-6 top-2 bottom-2 w-px bg-outline-variant pointer-events-none" />
+        <ol className="mt-12 border-t border-outline-variant">
+          {experience.map((entry) => (
+            <li
+              key={entry.company + entry.dateRange}
+              className="grid gap-3 border-b border-outline-variant py-8 md:grid-cols-12 md:gap-8"
+            >
+              <p className="meta md:col-span-3 md:pt-1.5">{entry.dateRange}</p>
 
-          <div className="flex flex-col gap-6">
-            {experience.map((entry, index) => (
-              <div key={index} className="relative pl-14 sm:pl-16">
-                {/* Timeline dot */}
-                <div className="absolute left-[18px] top-4 w-3.5 h-3.5 rounded-full bg-surface border-2 border-primary flex items-center justify-center z-10">
-                  <div className="w-1.5 h-1.5 rounded-full bg-primary" />
-                </div>
-
-                {/* Card */}
-                <div className="p-5 sm:p-6 rounded-2xl bg-surface-container-low/70 backdrop-blur-md border border-outline-variant hover:border-primary/30 transition-all">
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2 pb-2 border-b border-outline-variant">
-                    <span className="font-mono text-xs text-primary font-medium">
-                      {entry.company}
-                    </span>
-                    <span className="font-mono text-xs text-on-surface-variant">
-                      {entry.dateRange}
-                    </span>
-                  </div>
-
-                  <h3 className="text-base sm:text-lg font-bold text-on-surface mb-2">
-                    {entry.role}
-                  </h3>
-
-                  <p className="text-sm text-on-surface-variant leading-relaxed mb-3.5">
-                    {entry.description}
-                  </p>
-
-                  <div className="flex flex-wrap gap-1.5">
-                    {entry.techStack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-2.5 py-1 rounded-lg bg-surface-container/70 border border-outline-variant text-on-surface text-[11px] font-mono"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
+              <div className="md:col-span-9">
+                <h3 className="text-xl font-semibold leading-snug tracking-[-0.01em] text-on-surface">
+                  {entry.role}
+                </h3>
+                <p className="mt-1 text-on-surface">{entry.company}</p>
+                <p className="mt-4 max-w-prose text-on-surface-variant">{entry.description}</p>
+                <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1">
+                  {entry.techStack.map((tech) => (
+                    <li key={tech} className="meta">
+                      {tech}
+                    </li>
+                  ))}
+                </ul>
               </div>
-            ))}
-          </div>
-        </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

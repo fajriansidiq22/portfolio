@@ -1,7 +1,9 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Menu, X, Sun, Moon, Download } from 'lucide-react';
 import { portfolioData } from '../data/portfolio';
 import { useTheme } from '../context/ThemeContext';
+
+const CV_NAME = 'CV-Muhammad-Fajrian-Sidiq.pdf';
 
 export default function Header() {
   const { nav, personal } = portfolioData;
@@ -9,133 +11,136 @@ export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [visible, setVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
+  const [active, setActive] = useState('home');
+  const lastY = useRef(0);
+
+  // Sembunyikan saat scroll turun, tampil lagi saat scroll naik
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 20);
+      setVisible(!(y > lastY.current && y > 80));
+      lastY.current = y;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // Tautan aktif mengikuti section yang melewati tengah layar
+  useEffect(() => {
+    const sections = nav
+      .map((n) => document.getElementById(n.href.slice(1)))
+      .filter((el): el is HTMLElement => el !== null);
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => e.isIntersecting && setActive(e.target.id));
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    sections.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [nav]);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
+    if (!mobileOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMobileOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [mobileOpen]);
 
-      // Determine if page is scrolled away from top
-      if (currentScrollY > 20) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
-
-      // Hide navbar when scrolling down, reveal when scrolling up
-      if (currentScrollY > lastScrollY && currentScrollY > 80) {
-        // Scrolling down
-        setVisible(false);
-      } else {
-        // Scrolling up or near top
-        setVisible(true);
-      }
-
-      setLastScrollY(currentScrollY);
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [lastScrollY]);
+  const solid = scrolled || mobileOpen;
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 transform ${
-        visible ? 'translate-y-0' : '-translate-y-full'
-      } ${
-        scrolled
-          ? 'bg-surface/85 backdrop-blur-xl border-b border-outline-variant shadow-sm'
-          : 'bg-transparent border-b border-transparent'
-      }`}
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-[transform,background-color,border-color] duration-300 ease-out-expo focus-within:translate-y-0 ${
+        visible || mobileOpen ? 'translate-y-0' : '-translate-y-full'
+      } ${solid ? 'border-outline-variant bg-surface' : 'border-transparent bg-transparent'}`}
     >
-      <div className="h-16 max-w-[1200px] mx-auto px-4 lg:px-8 flex items-center justify-between gap-4">
-        {/* Logo */}
-        <a className="flex items-center gap-2.5 group" href="#home">
-          <div className="w-8 h-8 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center transition-colors group-hover:border-primary/40">
-            <span className="text-primary font-bold text-xs font-mono uppercase">fs</span>
-          </div>
-          <span className="text-sm font-semibold tracking-tight text-on-surface group-hover:text-primary transition-colors">
-            {personal.name}
-          </span>
+      <div className="wrap flex h-16 items-center justify-between gap-4">
+        <a
+          href="#home"
+          className="font-display text-base font-semibold tracking-tight text-on-surface hover:text-primary"
+        >
+          {personal.name}
         </a>
 
-        {/* Desktop nav */}
-        <nav className="hidden lg:flex items-center gap-1 p-1 rounded-full bg-surface-container-low/70 backdrop-blur-md border border-outline-variant">
-          {nav.map((link, i) => (
-            <a
-              key={link.href}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-mono transition-all ${
-                i === 0
-                  ? 'text-primary bg-surface-container font-medium'
-                  : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container/60'
-              }`}
-              href={link.href}
-            >
-              {link.label}
-            </a>
-          ))}
+        <nav aria-label="Navigasi utama" className="hidden items-center lg:flex">
+          {nav.map((link) => {
+            const isActive = active === link.href.slice(1);
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                aria-current={isActive ? 'true' : undefined}
+                className={`inline-flex min-h-11 items-center px-3 text-sm transition-colors duration-200 ${
+                  isActive ? 'text-primary' : 'text-on-surface-variant hover:text-on-surface'
+                }`}
+              >
+                {link.label}
+              </a>
+            );
+          })}
         </nav>
 
-        {/* Right buttons: Theme Toggle + Contact CTA */}
-        <div className="flex items-center gap-2.5">
-          {/* Dark / Light Mode Toggle Button */}
+        <div className="flex items-center gap-2">
           <button
+            type="button"
             onClick={toggleTheme}
-            aria-label="Toggle dark/light mode"
-            className="w-9 h-9 rounded-full bg-surface-container-low/80 hover:bg-surface-container border border-outline-variant flex items-center justify-center text-on-surface-variant hover:text-primary transition-all duration-200"
+            aria-label={theme === 'dark' ? 'Ganti ke mode terang' : 'Ganti ke mode gelap'}
+            className="inline-flex size-11 items-center justify-center rounded-full text-on-surface-variant transition-colors duration-200 hover:text-primary"
           >
             {theme === 'dark' ? (
-              <Sun size={17} className="transition-transform hover:rotate-45" />
+              <Sun size={18} aria-hidden="true" />
             ) : (
-              <Moon size={17} className="transition-transform hover:-rotate-12" />
+              <Moon size={18} aria-hidden="true" />
             )}
           </button>
 
-          <a
-            className="hidden sm:inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-primary text-on-primary text-xs font-mono font-medium hover:opacity-90 transition-all shadow-sm shadow-primary/20"
-            href="./cv.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            download="CV-Muhammad-Fajrian-Sidiq.pdf"
-          >
-            <Download size={13} />
-            <span>Unduh CV</span>
+          <a href="./cv.pdf" download={CV_NAME} className="btn btn-primary hidden sm:inline-flex">
+            <Download size={15} aria-hidden="true" />
+            Unduh CV
           </a>
 
-          {/* Mobile menu toggle */}
           <button
-            className="lg:hidden w-9 h-9 rounded-full bg-surface-container-low/80 border border-outline-variant flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Toggle menu"
+            type="button"
+            className="inline-flex size-11 items-center justify-center rounded-full text-on-surface-variant transition-colors hover:text-on-surface lg:hidden"
+            onClick={() => setMobileOpen((o) => !o)}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav"
+            aria-label={mobileOpen ? 'Tutup menu' : 'Buka menu'}
           >
-            {mobileOpen ? <X size={18} /> : <Menu size={18} />}
+            {mobileOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile nav dropdown */}
       {mobileOpen && (
-        <nav className="lg:hidden bg-surface/95 backdrop-blur-2xl border-b border-outline-variant px-4 pb-4 pt-2 flex flex-col gap-1.5 shadow-lg">
+        <nav
+          id="mobile-nav"
+          aria-label="Navigasi seluler"
+          className="wrap flex flex-col border-t border-outline-variant pb-5 pt-2 lg:hidden"
+        >
           {nav.map((link) => (
             <a
               key={link.href}
-              className="px-4 py-2.5 rounded-xl text-xs font-mono text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all"
               href={link.href}
               onClick={() => setMobileOpen(false)}
+              aria-current={active === link.href.slice(1) ? 'true' : undefined}
+              className={`flex min-h-12 items-center border-b border-outline-variant text-base ${
+                active === link.href.slice(1) ? 'text-primary' : 'text-on-surface'
+              }`}
             >
               {link.label}
             </a>
           ))}
           <a
-            className="mt-2 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-primary text-on-primary text-xs font-mono font-medium hover:opacity-90 transition-all shadow-sm"
             href="./cv.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            download="CV-Muhammad-Fajrian-Sidiq.pdf"
+            download={CV_NAME}
             onClick={() => setMobileOpen(false)}
+            className="btn btn-primary mt-4"
           >
-            <Download size={14} />
-            <span>Unduh CV</span>
+            <Download size={15} aria-hidden="true" />
+            Unduh CV
           </a>
         </nav>
       )}

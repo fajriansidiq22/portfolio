@@ -3,27 +3,9 @@ export interface NavLink {
   href: string;
 }
 
-export interface Stat {
-  value: string;
-  label: string;
-  color: 'primary' | 'secondary' | 'tertiary';
-}
-
-export interface InfoCard {
-  label: string;
-  value: string;
-  labelColor?: string;
-}
-
-export interface SkillItem {
-  name: string;
-  level?: string;
-}
-
 export interface SkillGroup {
   category: string;
-  icon?: string;
-  skills: SkillItem[];
+  skills: string[];
 }
 
 export interface Education {
@@ -34,26 +16,11 @@ export interface Education {
   details: { label: string; value: string }[];
 }
 
-export interface PreviousEducation {
-  icon: string;
-  title: string;
-  dateRange: string;
-  school: string;
-  description: string;
-}
-
 export interface Certification {
-  icon: string;
   title: string;
-  issuer?: string;
-  date?: string;
+  issuer: string;
+  date: string;
   description: string;
-}
-
-export interface EducationData {
-  main: Education;
-  committee: PreviousEducation[];
-  certifications: Certification[];
 }
 
 export interface ExperienceEntry {
@@ -62,34 +29,16 @@ export interface ExperienceEntry {
   company: string;
   description: string;
   techStack: string[];
-  dotColor: string;
-  glowColor: string;
-  dateColor: string;
-  companyColor: string;
 }
 
 export interface Project {
-  hidden?: boolean;
   image?: string;
-  icon: string;
-  thumbnailLabel: string;
-  category: string;
-  categoryColor: string;
   field: string;
-  fieldColor: string;
   title: string;
   description: string;
   tags: string[];
   liveUrl: string;
   sourceUrl: string;
-  hoverColor: string;
-}
-
-export interface ContactInfo {
-  email: string;
-  location: string;
-  phone: string;
-  socials: { label: string; url: string }[];
 }
 
 export interface PortfolioData {
@@ -97,33 +46,30 @@ export interface PortfolioData {
     avatar?: string;
     name: string;
     displayName: string;
-    nickname: string;
-    role: string;
-    heroTitle: string;
-    heroTitleAccent: string;
-    greeting: string;
+    roles: string[];
     heroBio: string;
-    stats: Stat[];
   };
   nav: NavLink[];
   about: {
-    sectionLabel: string;
     headline: string;
-    paragraph1: string;
-    paragraph2: string;
-    bioQuote: string;
+    intro: string;
+    quote: string;
+    body: string;
     status: string;
-    interests: string;
-    infoCards: InfoCard[];
+    location: string;
   };
   skills: SkillGroup[];
   education: Education;
-  previousEducation: PreviousEducation;
-  certification: Certification;
-  certifications?: Certification[];
+  certifications: Certification[];
   experience: ExperienceEntry[];
   projects: Project[];
-  contact: ContactInfo;
+  contact: {
+    email: string;
+    location: string;
+    intro: string;
+    whatsapp: { label: string; url: string };
+    socials: { label: string; url: string }[];
+  };
   footer: {
     location: string;
     copyright: string;
@@ -132,21 +78,12 @@ export interface PortfolioData {
 
 export const portfolioData: PortfolioData = {
   personal: {
-    avatar: '', // Akan otomatis menggunakan src/assets/profile.jpg jika kosong
+    avatar: '', // Kosong = otomatis memakai src/assets/profile.jpg
     name: 'fajriansidiq',
     displayName: 'Muhammad Fajrian Sidiq',
-    nickname: 'Fajrian',
-    role: 'Lulusan Sistem Informasi • Web Developer & UI/UX Designer',
-    heroTitle: 'Web Developer &',
-    heroTitleAccent: 'UI/UX Designer',
-    greeting: 'MUHAMMAD FAJRIAN SIDIQ',
+    roles: ['Web Developer', 'UI/UX Designer', 'Data Analyst', 'Data Visualization'],
     heroBio:
-      'Lulusan Sistem Informasi dari Institut Teknologi Kalimantan dengan minat dan fokus mendalam pada Pengembangan Web, Desain UI/UX, dan Visualisasi Data. Berpengalaman dalam merancang serta membangun aplikasi web yang fungsional dan prototipe antarmuka yang ramah pengguna.',
-    stats: [
-      { value: 'ITK', label: 'Alumni Sistem Informasi', color: 'primary' },
-      { value: '3+', label: 'Sertifikasi Keahlian', color: 'secondary' },
-      { value: '100%', label: 'Dedikasi Solusi Digital', color: 'tertiary' },
-    ],
+      'Lulusan Sistem Informasi Institut Teknologi Kalimantan. Saya mengerjakan pengembangan web, desain UI/UX, dan visualisasi data, dari prototipe Figma sampai aplikasi Laravel dan React.',
   },
 
   nav: [
@@ -159,217 +96,128 @@ export const portfolioData: PortfolioData = {
   ],
 
   about: {
-    sectionLabel: 'Biodata & Keahlian Teknis',
-    headline: 'Profil Profesional & Tech Stack',
-    paragraph1:
-      'Lulusan Sistem Informasi dari Institut Teknologi Kalimantan (ITK) dengan minat mendalam pada Pengembangan Web, Desain UI/UX, dan Visualisasi Data. Berfokus pada perancangan dan pengembangan solusi digital yang fungsional, ramah pengguna, serta selaras dengan kebutuhan nyata pengguna.',
-    paragraph2:
-      'Berpengalaman dalam pengembangan web, perancangan antarmuka & prototipe (Figma), analisis sistem, pemodelan proses bisnis, serta pengolahan data. Memiliki kemampuan komunikasi, koordinasi, dan kerja sama tim yang solid melalui kepanitiaan kampus dan pengalaman magang profesional.',
-    bioQuote:
-      '"Menciptakan solusi digital yang fungsional, ramah pengguna, dan berorientasi pada dampak nyata."',
-    status: 'Tersedia untuk Kerja / Proyek',
-    interests: 'Pengembangan Web, Desain UI/UX, Visualisasi Data, Analisis Sistem',
-    infoCards: [
-      { label: 'Lokasi', value: 'Kalimantan Timur, Indonesia' },
-    ],
+    headline: 'Profil & Tech Stack',
+    intro:
+      'Lulusan Sistem Informasi Institut Teknologi Kalimantan (ITK) dengan minat pada pengembangan web, desain UI/UX, dan visualisasi data.',
+    quote:
+      'Saya tertarik merancang dan mengembangkan solusi digital yang fungsional, ramah pengguna, dan sesuai kebutuhan pengguna.',
+    body:
+      'Selama kuliah saya mengerjakan pengembangan web, perancangan antarmuka dan prototipe di Figma, analisis sistem, pemodelan proses bisnis, serta pengolahan data. Kepanitiaan kampus dan magang di Dinas Tenaga Kerja dan Transmigrasi Kabupaten Penajam Paser Utara melatih komunikasi, koordinasi, dan kerja tim saya.',
+    status: 'Tersedia untuk kerja dan proyek',
+    location: 'Kalimantan Timur, Indonesia',
   },
 
   skills: [
     {
       category: 'Frontend',
-      skills: [
-        { name: 'HTML', level: 'Advanced' },
-        { name: 'CSS', level: 'Advanced' },
-        { name: 'TypeScript', level: 'Advanced' },
-        { name: 'React', level: 'Core Skill' },
-        { name: 'Vue', level: 'Intermediate' },
-        { name: 'Inertia.js', level: 'Advanced' },
-        { name: 'Vite', level: 'Advanced' },
-        { name: 'Tailwind CSS', level: 'Advanced' },
-      ],
+      skills: ['HTML', 'CSS', 'TypeScript', 'React', 'Vue', 'Inertia.js', 'Vite', 'Tailwind CSS'],
     },
     {
       category: 'Backend',
-      skills: [
-        { name: 'Laravel', level: 'Core Skill' },
-        { name: 'PHP', level: 'Advanced' },
-        { name: 'Node.js', level: 'Intermediate' },
-        { name: 'RESTful API', level: 'Advanced' },
-        { name: 'MVC Architecture', level: 'Advanced' },
-      ],
+      skills: ['Laravel', 'PHP', 'Node.js', 'RESTful API', 'MVC Architecture'],
     },
     {
       category: 'Database',
-      skills: [
-        { name: 'MySQL', level: 'Core Skill' },
-        { name: 'PostgreSQL', level: 'Intermediate' },
-        { name: 'Firebase Firestore', level: 'Intermediate' },
-        { name: 'Supabase', level: 'Intermediate' },
-      ],
+      skills: ['MySQL', 'PostgreSQL', 'Firebase Firestore', 'Supabase'],
     },
     {
       category: 'Tools',
-      skills: [
-        { name: 'Figma', level: 'Core Skill' },
-        { name: 'Git', level: 'Advanced' },
-        { name: 'GitHub', level: 'Advanced' },
-        { name: 'GitHub Actions', level: 'Intermediate' },
-        { name: 'VS Code', level: 'Advanced' },
-      ],
+      skills: ['Figma', 'Git', 'GitHub', 'GitHub Actions', 'VS Code'],
     },
   ],
 
   education: {
     degree: 'Sarjana Sistem Informasi (S.Kom)',
     dateRange: 'Lulus',
-    program: 'Sistem Informasi — Institut Teknologi Kalimantan (ITK)',
+    program: 'Sistem Informasi, Institut Teknologi Kalimantan (ITK)',
     description:
-      'Lulusan program studi Sistem Informasi dengan fokus pada Pemrograman Web, Desain Antarmuka (UI/UX), Visualisasi Data, dan Analisis Proses Bisnis. Terbiasa merancang solusi digital yang berorientasi pengguna.',
+      'Berfokus pada pemrograman web, desain antarmuka (UI/UX), visualisasi data, dan analisis proses bisnis.',
     details: [
-      { label: 'INSTITUSI', value: 'Institut Teknologi Kalimantan' },
-      { label: 'KONSENTRASI', value: 'Pengembangan Web & Desain UI/UX' },
+      { label: 'Institusi', value: 'Institut Teknologi Kalimantan' },
+      { label: 'Konsentrasi', value: 'Pengembangan Web & Desain UI/UX' },
     ],
-  },
-
-  previousEducation: {
-    icon: 'school',
-    title: 'Kepanitiaan & Organisasi Kampus',
-    dateRange: '2023 — 2024',
-    school: 'INSPACE (Information Systems Path to Creativity) ITK',
-    description:
-      'Menjabat sebagai Secretary (2024) dan Staff (2023) pada Divisi Sponsorship. Bertanggung jawab atas administrasi, dokumentasi, koordinasi kemitraan, komunikasi, dan persiapan acara.',
-  },
-
-  certification: {
-    icon: 'verified',
-    title: 'Sertifikasi & Pelatihan Profesional',
-    description:
-      'Pelatihan AI (Generation Girl), Workshop Laravel Web Development (WORKER ITK), dan UI/UX Design with Figma (EKSPRESI ITK).',
   },
 
   certifications: [
     {
-      icon: 'verified',
       title: 'Peningkatan Kompetensi dan Literasi Digital Mahasiswa Melalui AI',
       issuer: 'Generation Girl',
       date: 'Apr 2026',
-      description: 'Program pelatihan peningkatan literasi digital dan implementasi AI (Credential ID YGMB/CERT/2026/4/0400).',
+      description: 'Pelatihan 12 sampai 16 April 2026. ID kredensial YGMB/CERT/2026/4/0400.',
     },
     {
-      icon: 'verified',
       title: 'Workshop Keprofesian (WORKER) – Starting Your Web Development Journey with Laravel',
       issuer: 'HMSI Institut Teknologi Kalimantan',
       date: 'Mar 2025',
-      description: 'Pelatihan pengembangan web berbasis framework Laravel dan implementasi RESTful API modern.',
+      description: 'Workshop 15 sampai 16 Maret 2025 di Institut Teknologi Kalimantan. ID kredensial 077/SFT-Pst/KESMA/ISTANAVA/HMSI/IV/2025.',
     },
     {
-      icon: 'verified',
       title: 'Edukasi dan Pelatihan Kreatif Sistem Informasi (EKSPRESI) – From Idea to Reality: Transforming Ideas into Visual with Figma',
       issuer: 'HMSI Institut Teknologi Kalimantan',
-      date: 'Oct 2024',
-      description: 'Perancangan User Interface & User Experience (UI/UX) prototyping dan design system menggunakan Figma.',
+      date: 'Okt 2024',
+      description: 'Pelatihan perancangan UI/UX dan prototyping menggunakan Figma.',
     },
   ],
 
   experience: [
     {
-      dateRange: 'Jan 2025 — Feb 2025',
-      role: 'Magang – Divisi Perencanaan Program dan Keuangan',
+      dateRange: 'Jan 2025 – Feb 2025',
+      role: 'Magang, Divisi Perencanaan Program dan Keuangan',
       company: 'Dinas Tenaga Kerja dan Transmigrasi Kabupaten Penajam Paser Utara',
       description:
-        'Menangani tugas administratif dan pengolahan data dokumen resmi, Laporan Penutupan Kas, Laporan Rencana Kerja, Laporan LKIP, dokumen OPD, serta berkontribusi dalam perbaikan dan pemeliharaan website SIAP GERAK. Mengerjakan Proyek Khusus: "Redesign Website Profile pada Dinas Tenaga Kerja dan Transmigrasi Kabupaten Penajam Paser Utara Menggunakan Metode Design Thinking" mulai dari perancangan prototipe hingga evaluasi dan presentasi.',
+        'Menangani administrasi dan pengolahan data: pengelolaan dokumen, Laporan Penutupan Kas, Laporan Rencana Kerja, Laporan LKIP, dan dokumen OPD, serta membantu perbaikan website SIAP GERAK. Proyek khusus: "Redesign Website Profile pada Dinas Tenaga Kerja dan Transmigrasi Kabupaten Penajam Paser Utara Menggunakan Metode Design Thinking", dari prototipe, diskusi, dan evaluasi sampai presentasi.',
       techStack: ['Desain UI/UX', 'Design Thinking', 'Pengembangan Web', 'Figma'],
-      dotColor: 'bg-primary',
-      glowColor: '',
-      dateColor: 'text-primary',
-      companyColor: 'text-on-surface-variant',
     },
     {
-      dateRange: 'Jan 2024 — Agu 2024',
-      role: 'Sekretaris – Divisi Sponsorship',
+      dateRange: 'Jan 2024 – Agu 2024',
+      role: 'Sekretaris, Divisi Sponsorship',
       company: 'INSPACE ITK 2024',
       description:
-        'Menjabat sebagai Sekretaris Divisi Sponsorship kepanitiaan INSPACE 2024. Bertanggung jawab atas pengelolaan administrasi surat-menyurat, penyusunan proposal kemitraan sponsor, dokumentasi kegiatan, serta koordinasi komunikasi aktif dengan pihak sponsor eksternal.',
+        'Mengelola surat-menyurat, menyusun proposal kemitraan sponsor, mendokumentasikan kegiatan, dan menjaga komunikasi dengan sponsor eksternal.',
       techStack: ['Administrasi', 'Koordinasi Sponsorship', 'Dokumentasi'],
-      dotColor: 'bg-primary',
-      glowColor: '',
-      dateColor: 'text-primary',
-      companyColor: 'text-on-surface-variant',
     },
     {
-      dateRange: 'Mar 2023 — Okt 2023',
-      role: 'Staf Kepanitiaan – Divisi Sponsorship',
+      dateRange: 'Mar 2023 – Okt 2023',
+      role: 'Staf Kepanitiaan, Divisi Sponsorship',
       company: 'INSPACE ITK 2023',
       description:
-        'Mendukung operasional divisi sponsorship dalam menjalin relasi kemitraan, penyusunan dan pengiriman proposal kerja sama, komunikasi mitra, tugas administratif, serta persiapan teknis acara.',
+        'Mendukung divisi sponsorship: menjalin relasi kemitraan, menyusun dan mengirim proposal kerja sama, mengurus tugas administratif, dan menyiapkan teknis acara.',
       techStack: ['Komunikasi', 'Kerja Sama Tim', 'Manajemen Sponsorship'],
-      dotColor: 'bg-primary',
-      glowColor: '',
-      dateColor: 'text-primary',
-      companyColor: 'text-on-surface-variant',
     },
   ],
 
   projects: [
     {
       image: '/project1.jpg',
-      icon: 'LayoutDashboard',
-      thumbnailLabel: 'UI/UX Redesign • Disnakertrans PPU',
-      category: 'UI/UX Design & Web',
-      categoryColor: 'text-primary',
-      field: 'Government Website',
-      fieldColor: 'text-primary',
+      field: 'Website Pemerintah',
       title: 'Redesign Website Profile Disnakertrans PPU',
       description:
-        'Proyek redesign website profil Dinas Tenaga Kerja dan Transmigrasi Kabupaten Penajam Paser Utara menggunakan metode Design Thinking, mencakup riset kebutuhan pengguna, pembuatan wireframe & prototipe Figma, serta peningkatan website SIAP GERAK.',
+        'Redesign website profil Dinas Tenaga Kerja dan Transmigrasi Kabupaten Penajam Paser Utara dengan metode Design Thinking, dari wireframe dan prototipe Figma sampai evaluasi dan presentasi, di samping perbaikan website SIAP GERAK.',
       tags: ['Figma', 'UI/UX Design', 'Design Thinking', 'Prototyping'],
-      liveUrl: 'https://www.figma.com/proto/xx86fwDMAMQDmdrEli8t0k/Project-KP?node-id=62-5998&t=UIIQyQPW0uyFE7iq-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1',
+      liveUrl:
+        'https://www.figma.com/proto/xx86fwDMAMQDmdrEli8t0k/Project-KP?node-id=62-5998&t=UIIQyQPW0uyFE7iq-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1',
       sourceUrl: '#',
-      hoverColor: '',
     },
     {
       image: '/project2.jpg',
-      icon: 'ShoppingBag',
-      thumbnailLabel: 'Full-Stack • Laravel & MySQL',
-      category: 'Full-Stack',
-      categoryColor: 'text-primary',
-      field: 'Web Application',
-      fieldColor: 'text-primary',
-      title: ' Dashboard Visualisasi Portofolio CPL-CPMK',
+      field: 'Aplikasi Web',
+      title: 'Dashboard Visualisasi Portofolio CPL-CPMK',
       description:
-        'Implementasi Dashboard Visualisasi Portofolio Hubungan CPL-CPMK Untuk Mendukung Akreditasi Pada Kriteria Relevansi Pendidikan pada prodi Sistem Informasi ITK',
+        'Dashboard visualisasi hubungan CPL-CPMK untuk mendukung akreditasi pada kriteria Relevansi Pendidikan di program studi Sistem Informasi ITK.',
       tags: ['Laravel', 'MySQL', 'PHP', 'Tailwind CSS', 'REST API'],
       liveUrl: '#',
       sourceUrl: '#',
-      hoverColor: '',
-    },
-    {
-      hidden: true, // di-hide sementara
-      image: '/project3.jpg',
-      icon: 'Palette',
-      thumbnailLabel: 'Interactive UI • React & Inertia',
-      category: 'Frontend & UI',
-      categoryColor: 'text-primary',
-      field: 'Interactive Web',
-      fieldColor: 'text-primary',
-      title: 'Modern Interactive Web Experience',
-      description:
-        'Pengembangan antarmuka web modern dengan komponen React dan Vite, transisi interaktif, desain adaptif, serta visualisasi data sistematis yang berpusat pada kenyamanan pengguna.',
-      tags: ['React', 'TypeScript', 'Tailwind CSS', 'Vite'],
-      liveUrl: '#',
-      sourceUrl: '#',
-      hoverColor: '',
     },
   ],
 
   contact: {
     email: 'fajriansidiq@gmail.com',
-    location: 'Kalimantan Timur, Indonesia • Available Remote / On-Site',
-    phone: '+62 851-1707-5454',
+    location: 'Kalimantan Timur, Indonesia. Tersedia remote atau tatap muka.',
+    intro: 'Terbuka untuk kerja penuh waktu, proyek freelance, dan diskusi kolaborasi.',
+    whatsapp: { label: '+62 851-1707-5454', url: 'https://wa.me/6285117075454' },
     socials: [
       { label: 'LinkedIn', url: 'https://www.linkedin.com/in/muhammad-fajrian-sidiq-1147641a0/' },
       { label: 'GitHub', url: 'https://github.com/fajriansidiq22' },
-      { label: 'WhatsApp', url: 'https://wa.me/6285117075454' },
     ],
   },
 
