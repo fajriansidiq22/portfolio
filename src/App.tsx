@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/react';
 import { ThemeProvider } from './context/ThemeContext';
 import CosmicBackground from './components/CosmicBackground';
 import Header from './sections/Header';
@@ -26,6 +27,7 @@ export default function App() {
           </div>
         </main>
         <Footer />
+        <Analytics />
       </div>
     </ThemeProvider>
   );
