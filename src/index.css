@@ -443,6 +443,21 @@ button:hover > .link-arrow-icon {
   }
 }
 
+@keyframes floatGentle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0);
+  }
+}
+
+.animate-float {
+  animation: floatGentle 6.5s ease-in-out infinite;
+  will-change: transform;
+}
+
 .ambient-drift {
   background:
     radial-gradient(640px circle at 22% 18%, var(--ambient-glow), transparent 68%),
@@ -518,6 +533,7 @@ button:hover > .link-arrow-icon {
   }
 
   .ambient-drift,
+  .animate-float,
   .comet-trail {
     animation: none;
   }

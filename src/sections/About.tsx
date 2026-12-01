@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react';
 import { Quote } from 'lucide-react';
 import SectionHeading from '../components/SectionHeading';
 import { portfolioData } from '../data/portfolio';
+import { useParallax } from '../hooks/useParallax';
 import { useReveal } from '../hooks/useReveal';
 import { handleSpotlightMove } from '../hooks/useSpotlight';
 
@@ -9,25 +10,34 @@ const stagger = (i: number) => ({ '--i': i }) as CSSProperties;
 
 export default function About() {
   const { about, skills } = portfolioData;
+  const watermarkRef = useParallax<HTMLSpanElement>(24);
   const gridRef = useReveal<HTMLDivElement>(0.15);
 
   return (
-    <section className="border-t border-[var(--hairline)] py-24 md:py-32" id="about">
-      <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-14">
-        {/* Sticky left rail: clean title */}
-        <div className="lg:col-span-4">
-          <div className="lg:sticky lg:top-28">
+    <section
+      className="relative overflow-hidden border-t border-[var(--hairline)] py-24 md:py-32"
+      id="about"
+    >
+      <div className="wrap relative">
+        {/* Top header with subtle parallax watermark */}
+        <div className="relative pb-10 pt-4 md:pb-14 md:pt-8">
+          <span
+            ref={watermarkRef}
+            aria-hidden="true"
+            className="pointer-events-none select-none font-display text-[clamp(3.75rem,13vw,9.5rem)] font-bold leading-none tracking-[-0.04em] text-[var(--watermark)] absolute -top-2 left-0 whitespace-nowrap will-change-transform md:-top-6"
+          >
+            PROFIL
+          </span>
+
+          <div className="relative z-10">
             <SectionHeading>{about.headline}</SectionHeading>
           </div>
         </div>
 
-        {/* Right column: elevated bio surface + 2x2 structured tech stack pill grid */}
-        <div className="flex flex-col gap-6 lg:col-span-8">
-          <div
-            onMouseMove={handleSpotlightMove}
-            className="surface-card p-6 sm:p-8"
-          >
-            <p className="max-w-[38ch] font-display text-xl font-semibold leading-snug tracking-[-0.015em] text-on-surface sm:text-2xl">
+        {/* Full-width bio surface + 2x2 structured tech stack grid */}
+        <div className="flex flex-col gap-6">
+          <div onMouseMove={handleSpotlightMove} className="surface-card p-6 sm:p-8">
+            <p className="max-w-[44ch] font-display text-xl font-semibold leading-snug tracking-[-0.015em] text-on-surface sm:text-2xl">
               {about.intro}
             </p>
 
@@ -38,12 +48,11 @@ export default function About() {
               </blockquote>
             </figure>
 
-            <p className="prose-justify mt-6 text-on-surface-variant" lang="id">
+            <p className="prose-justify mt-6 max-w-4xl text-on-surface-variant" lang="id">
               {about.body}
             </p>
           </div>
 
-          {/* Tech Stack structured 2x2 grid with clean scannable skill pills */}
           <div ref={gridRef} className="grid gap-4 sm:grid-cols-2">
             {skills.map((group, idx) => (
               <div
