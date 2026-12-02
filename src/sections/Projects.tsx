@@ -33,10 +33,7 @@ export default function Projects() {
   } as CSSProperties;
 
   return (
-    <section
-      className="relative overflow-hidden border-t border-[var(--hairline)] py-24 md:py-32"
-      id="projects"
-    >
+    <section className="relative overflow-hidden bg-transparent py-24 md:py-32" id="projects">
       <div className="wrap">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <SectionHeading>Proyek Pilihan</SectionHeading>

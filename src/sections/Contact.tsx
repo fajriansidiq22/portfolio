@@ -5,6 +5,7 @@ import SectionHeading from '../components/SectionHeading';
 import { portfolioData } from '../data/portfolio';
 import { useReveal } from '../hooks/useReveal';
 import { handleSpotlightMove } from '../hooks/useSpotlight';
+import { magneticProps } from '../hooks/useInteractiveMotion';
 
 const stagger = (i: number) => ({ '--i': i }) as CSSProperties;
 
@@ -37,7 +38,7 @@ export default function Contact() {
   };
 
   return (
-    <section className="border-t border-[var(--hairline)] py-24 md:py-32" id="contact">
+    <section className="relative bg-transparent py-24 md:py-32" id="contact">
       <div ref={sectionRef} className="wrap grid gap-12 lg:grid-cols-12 lg:gap-14">
         <div className="lg:col-span-5">
           <SectionHeading>Kontak & Kolaborasi</SectionHeading>
@@ -152,7 +153,7 @@ export default function Contact() {
             </div>
 
             <div className="flex flex-col gap-3 pt-1">
-              <button type="submit" className="btn btn-primary group self-start">
+              <button type="submit" {...magneticProps(5)} className="btn btn-primary group self-start">
                 <span>Kirim lewat email</span>
                 <Send size={14} aria-hidden="true" className="link-arrow-icon" />
               </button>

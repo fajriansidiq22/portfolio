@@ -12,10 +12,10 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="relative z-10 border-t border-[var(--hairline)]">
+    <footer className="relative z-10 bg-transparent">
       <div
         ref={ref}
-        className="wrap reveal-stagger flex flex-col gap-6 py-10 md:flex-row md:items-end md:justify-between"
+        className="wrap reveal-stagger flex flex-col gap-6 border-t border-[var(--hairline)] py-10 md:flex-row md:items-end md:justify-between"
       >
         <div>
           <p className="text-sm text-on-surface">{footer.location}</p>

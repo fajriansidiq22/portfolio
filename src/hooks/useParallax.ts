@@ -1,7 +1,10 @@
 import { useEffect, useRef } from 'react';
 
-/** Scroll-linked GPU parallax untuk teks watermark, mati otomatis saat reduced-motion. */
-export function useParallax<T extends HTMLElement>(rangePx = 28) {
+/**
+ * Scroll-linked GPU parallax untuk watermark.
+ * axis = 'x' menggeser watermark secara horizontal saat user scroll vertikal.
+ */
+export function useParallax<T extends HTMLElement>(rangePx = 48, axis: 'x' | 'y' = 'x') {
   const ref = useRef<T>(null);
 
   useEffect(() => {
@@ -16,7 +19,9 @@ export function useParallax<T extends HTMLElement>(rangePx = 28) {
       const vh = window.innerHeight || 1;
       const progress = (rect.top + rect.height / 2 - vh / 2) / vh;
       const clamped = Math.max(-1, Math.min(1, progress));
-      el.style.transform = `translate3d(0, ${(clamped * rangePx).toFixed(1)}px, 0)`;
+      const offset = (clamped * rangePx).toFixed(1);
+      el.style.transform =
+        axis === 'x' ? `translate3d(${offset}px, 0, 0)` : `translate3d(0, ${offset}px, 0)`;
     };
 
     const onScroll = () => {
@@ -31,7 +36,7 @@ export function useParallax<T extends HTMLElement>(rangePx = 28) {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
-  }, [rangePx]);
+  }, [rangePx, axis]);
 
   return ref;
 }

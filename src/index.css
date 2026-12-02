@@ -217,7 +217,7 @@
   color: var(--color-on-surface-variant);
 }
 
-/* ── Layered Surface Card + Restrained Cursor Spotlight ── */
+/* ── Layered Surface Card + Event Horizon / Lensing Spotlight ── */
 .surface-card {
   position: relative;
   border-radius: var(--radius-xl);
@@ -225,9 +225,9 @@
   background-color: var(--surface-elevated);
   overflow: hidden;
   transition:
-    border-color 260ms var(--ease-out-expo),
-    background-color 260ms var(--ease-out-expo),
-    transform 260ms var(--ease-out-expo);
+    border-color 320ms var(--ease-out-expo),
+    background-color 320ms var(--ease-out-expo),
+    transform 320ms var(--ease-out-expo);
 }
 
 .surface-card::before {
@@ -237,11 +237,33 @@
   pointer-events: none;
   opacity: 0;
   background: radial-gradient(
-    280px circle at var(--mx, 50%) var(--my, 50%),
+    320px circle at var(--mx, 50%) var(--my, 50%),
     var(--spotlight),
     transparent 70%
   );
-  transition: opacity 320ms var(--ease-out-expo);
+  transition: opacity 360ms var(--ease-out-expo);
+}
+
+/* Lensing 1px border highlight reacting to pointer coordinates */
+.surface-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    220px circle at var(--mx, 50%) var(--my, 50%),
+    var(--hairline-hover),
+    transparent 65%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  transition: opacity 360ms var(--ease-out-expo);
 }
 
 .surface-card:hover {
@@ -249,7 +271,8 @@
   background-color: var(--surface-elevated-hover);
 }
 
-.surface-card:hover::before {
+.surface-card:hover::before,
+.surface-card:hover::after {
   opacity: 1;
 }
 
@@ -311,12 +334,48 @@
 }
 
 .btn-primary {
+  position: relative;
+  overflow: hidden;
   background-color: var(--color-primary);
   color: var(--color-on-primary);
+  transition:
+    background-color 220ms var(--ease-out-expo),
+    box-shadow 300ms var(--ease-out-expo),
+    transform 180ms var(--ease-spring);
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.34) 50%,
+    transparent 75%
+  );
+  transform: translate3d(-120%, 0, 0);
+  transition: transform 620ms var(--ease-out-expo);
 }
 
 .btn-primary:hover {
   background-color: var(--color-primary-fixed);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--color-primary) 50%, transparent),
+    0 8px 24px -8px color-mix(in srgb, var(--color-primary) 52%, transparent);
+}
+
+.btn-primary:hover::after {
+  transform: translate3d(120%, 0, 0);
+}
+
+/* Photon halo for active timeline dot */
+.photon-dot,
+.group:hover .photon-dot-hover {
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--color-primary) 22%, transparent),
+    0 0 12px color-mix(in srgb, var(--color-primary) 55%, transparent);
 }
 
 .btn-ghost {
@@ -385,14 +444,50 @@ button:hover > .link-arrow-icon {
 
 .mask-line > span {
   display: block;
-  transform: translate3d(0, 108%, 0);
-  transition: transform 760ms var(--ease-out-expo);
+  clip-path: inset(0 0 100% 0);
+  transform: translate3d(0, 42%, 0);
+  transition:
+    clip-path 820ms var(--ease-out-expo),
+    transform 820ms var(--ease-out-expo);
   transition-delay: calc(var(--i, 0) * 75ms);
 }
 
 .is-in .mask-line > span,
 .mask-line.is-in > span {
+  clip-path: inset(0 0 0% 0);
   transform: translate3d(0, 0, 0);
+}
+
+/* Horizontal 1px divider line-draw choreography */
+.line-draw-x {
+  display: block;
+  height: 1px;
+  width: 100%;
+  background-color: var(--hairline);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 760ms var(--ease-out-expo);
+  transition-delay: calc(var(--i, 0) * 85ms);
+}
+
+.is-in .line-draw-x,
+.line-draw-x.is-in {
+  transform: scaleX(1);
+}
+
+/* Smooth clip-path curtain reveal for project preview media */
+.curtain-reveal {
+  clip-path: inset(0 0 100% 0);
+  transform: scale(1.04);
+  transition:
+    clip-path 860ms var(--ease-out-expo),
+    transform 960ms var(--ease-out-expo);
+}
+
+.is-in .curtain-reveal,
+.curtain-reveal.is-in {
+  clip-path: inset(0 0 0% 0);
+  transform: scale(1);
 }
 
 .fade-in {
@@ -410,19 +505,20 @@ button:hover > .link-arrow-icon {
   transform: translate3d(0, 0, 0);
 }
 
+/* Weighted gravitational-pull entrance: elements settle smoothly into orbit */
 .reveal-stagger {
   opacity: 0;
-  transform: translate3d(0, 14px, 0);
+  transform: translate3d(0, 20px, 0) scale(0.985);
   transition:
-    opacity 560ms var(--ease-out-expo),
-    transform 560ms var(--ease-out-expo);
-  transition-delay: calc(var(--i, 0) * 65ms);
+    opacity 720ms var(--ease-out-expo),
+    transform 720ms var(--ease-out-expo);
+  transition-delay: calc(var(--i, 0) * 70ms);
 }
 
 .is-in .reveal-stagger,
 .reveal-stagger.is-in {
   opacity: 1;
-  transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 /* ── Ambient Architectural Background ── */
@@ -527,9 +623,15 @@ button:hover > .link-arrow-icon {
 
   .mask-line > span,
   .fade-in,
-  .reveal-stagger {
+  .reveal-stagger,
+  .curtain-reveal {
     transform: none;
     opacity: 1;
+    clip-path: none;
+  }
+
+  .line-draw-x {
+    transform: scaleX(1);
   }
 
   .ambient-drift,

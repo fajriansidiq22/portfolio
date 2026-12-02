@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Menu, X, Sun, Moon, Download } from 'lucide-react';
 import { portfolioData } from '../data/portfolio';
 import { useTheme } from '../context/ThemeContext';
+import { magneticProps } from '../hooks/useInteractiveMotion';
 
 const CV_NAME = 'CV-Muhammad-Fajrian-Sidiq.pdf';
 
@@ -140,7 +141,12 @@ export default function Header() {
             )}
           </button>
 
-          <a href="./cv.pdf" download={CV_NAME} className="btn btn-primary hidden sm:inline-flex">
+          <a
+            href="./cv.pdf"
+            download={CV_NAME}
+            {...magneticProps(4)}
+            className="btn btn-primary hidden sm:inline-flex"
+          >
             <Download size={15} aria-hidden="true" />
             Unduh CV
           </a>

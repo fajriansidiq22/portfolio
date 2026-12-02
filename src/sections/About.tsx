@@ -10,15 +10,12 @@ const stagger = (i: number) => ({ '--i': i }) as CSSProperties;
 
 export default function About() {
   const { about, skills } = portfolioData;
-  const watermarkRef = useParallax<HTMLSpanElement>(24);
+  const watermarkRef = useParallax<HTMLSpanElement>(-56, 'x');
   const bioRef = useReveal<HTMLDivElement>(0.08);
   const gridRef = useReveal<HTMLDivElement>(0.08);
 
   return (
-    <section
-      className="relative overflow-hidden border-t border-[var(--hairline)] py-24 md:py-32"
-      id="about"
-    >
+    <section className="relative overflow-hidden bg-transparent py-24 md:py-32" id="about">
       <div className="wrap relative">
         {/* Top header with subtle parallax watermark */}
         <div className="relative pb-10 pt-4 md:pb-14 md:pt-8">

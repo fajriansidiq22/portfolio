@@ -1,24 +1,26 @@
 import type { CSSProperties } from 'react';
+import ScrambleText from '../components/ScrambleText';
 import SectionHeading from '../components/SectionHeading';
 import { portfolioData } from '../data/portfolio';
+import { lensingTiltProps } from '../hooks/useInteractiveMotion';
 import { useParallax } from '../hooks/useParallax';
 import { useReveal } from '../hooks/useReveal';
-import { handleSpotlightMove } from '../hooks/useSpotlight';
 
 const stagger = (i: number) => ({ '--i': i }) as CSSProperties;
 
 export default function Certifications() {
   const { certifications } = portfolioData;
-  const watermarkRef = useParallax<HTMLSpanElement>(24);
-  const gridRef = useReveal<HTMLOListElement>(0.15);
+  const watermarkRef = useParallax<HTMLSpanElement>(-56, 'x');
+  const gridRef = useReveal<HTMLOListElement>(0.1);
+  const tilt = lensingTiltProps(2.8);
 
   return (
     <section
-      className="relative overflow-hidden border-t border-[var(--hairline)] py-24 md:py-32"
+      className="relative overflow-hidden bg-transparent py-24 md:py-32"
       id="certifications"
     >
       <div className="wrap relative">
-        {/* Header with subtle parallax watermark */}
+        {/* Header with subtle horizontal parallax watermark */}
         <div className="relative pb-10 pt-4 md:pb-14 md:pt-8">
           <span
             ref={watermarkRef}
@@ -33,16 +35,15 @@ export default function Certifications() {
           </div>
         </div>
 
-        {/* Creative 3-column architectural credential cards with corner ticks & giant index watermark */}
+        {/* 3-column architectural credential cards with lensing 3D tilt & scramble date */}
         <ol ref={gridRef} className="grid gap-5 md:grid-cols-3">
           {certifications.map((cert, idx) => (
             <li
               key={cert.title}
               style={stagger(idx)}
-              onMouseMove={handleSpotlightMove}
-              className="surface-card surface-card-lift reveal-stagger group relative flex flex-col justify-between p-6"
+              {...tilt}
+              className="surface-card reveal-stagger group relative flex flex-col justify-between p-6 will-change-transform"
             >
-              {/* Subtle corner bracket ticks */}
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute left-0 top-0 h-3 w-3 rounded-tl-xl border-l border-t border-primary/0 transition-colors duration-300 group-hover:border-primary/60"
@@ -52,7 +53,6 @@ export default function Certifications() {
                 className="pointer-events-none absolute bottom-0 right-0 h-3 w-3 rounded-br-xl border-b border-r border-primary/0 transition-colors duration-300 group-hover:border-primary/60"
               />
 
-              {/* Oversized faint index numeral */}
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute right-4 top-2 select-none font-display text-6xl font-bold leading-none tracking-tighter text-[var(--watermark)] transition-transform duration-500 ease-out-expo group-hover:-translate-y-1"
@@ -63,7 +63,7 @@ export default function Certifications() {
               <div>
                 <div className="relative z-10 flex items-center justify-between gap-2">
                   <span className="meta inline-flex items-center rounded-lg border border-[var(--hairline)] bg-[var(--surface-pill)] px-2.5 py-1 text-on-surface transition-colors duration-200 group-hover:border-[var(--hairline-hover)] group-hover:text-primary">
-                    {cert.date}
+                    <ScrambleText text={cert.date} />
                   </span>
                 </div>
 

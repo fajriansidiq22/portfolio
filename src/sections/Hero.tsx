@@ -1,17 +1,19 @@
 import type { CSSProperties } from 'react';
 import { useEffect, useState } from 'react';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import BlackHoleCanvas from '../components/BlackHoleCanvas';
 import OrbitRings from '../components/OrbitRings';
 import { portfolioData } from '../data/portfolio';
 import { useParallax } from '../hooks/useParallax';
 import { useReveal } from '../hooks/useReveal';
+import { magneticProps } from '../hooks/useInteractiveMotion';
 
 const wordStyle = (i: number) => ({ '--i': i }) as CSSProperties;
 
 export default function Hero() {
   const { personal, contact } = portfolioData;
   const ref = useReveal<HTMLDivElement>(0.1);
-  const watermarkRef = useParallax<HTMLSpanElement>(22);
+  const watermarkRef = useParallax<HTMLSpanElement>(54, 'x');
   const words = personal.displayName.split(' ');
   const [activeRole, setActiveRole] = useState(0);
 
@@ -26,7 +28,20 @@ export default function Hero() {
 
   return (
     <section className="relative overflow-hidden pb-20 pt-28 lg:pb-28 lg:pt-36" id="home">
-      <div className="wrap relative">
+      {/* Custom WebGL Gargantua Black Hole background */}
+      <BlackHoleCanvas className="z-0" />
+
+      {/* Readability scrim behind left hero text + subtle vertical feather into global starfield */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-background/80 via-background/25 to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-28 bg-gradient-to-t from-background/55 to-transparent"
+      />
+
+      <div className="wrap relative z-10">
         {/* Subtle architectural watermark matching other sections */}
         <span
           ref={watermarkRef}
@@ -88,7 +103,7 @@ export default function Hero() {
               className="fade-in mt-10 flex flex-wrap items-center gap-x-7 gap-y-4"
               style={{ '--d': '380ms' } as CSSProperties}
             >
-              <a className="btn btn-primary group" href="#about">
+              <a className="btn btn-primary group" href="#about" {...magneticProps(5)}>
                 <span>Tentang saya</span>
                 <ArrowDown
                   size={15}

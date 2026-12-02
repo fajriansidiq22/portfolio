@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
+import ScrambleText from './ScrambleText';
 import type { Project } from '../data/portfolio';
-import { handleSpotlightMove } from '../hooks/useSpotlight';
+import { lensingTiltProps } from '../hooks/useInteractiveMotion';
 
 const isUrl = (u: string) => u !== '' && u !== '#';
 
@@ -20,6 +21,7 @@ export default function ProjectRow({
   const hasLive = isUrl(project.liveUrl);
   const hasSource = isUrl(project.sourceUrl);
   const flip = index % 2 === 1;
+  const tilt = lensingTiltProps(2.4);
 
   const media =
     project.image && !imgFailed ? (
@@ -31,7 +33,7 @@ export default function ProjectRow({
         loading="lazy"
         decoding="async"
         onError={() => setImgFailed(true)}
-        className="aspect-[16/10] w-full object-cover object-top transition-transform duration-[600ms] ease-out-expo group-hover:scale-[1.03] motion-reduce:transition-none"
+        className="curtain-reveal aspect-[16/10] w-full object-cover object-top transition-transform duration-[600ms] ease-out-expo group-hover:scale-[1.03] motion-reduce:transition-none"
       />
     ) : (
       <div className="meta grid aspect-[16/10] w-full place-items-center px-6 text-center">
@@ -41,10 +43,10 @@ export default function ProjectRow({
 
   return (
     <article
-      onMouseMove={isActive ? handleSpotlightMove : undefined}
+      {...(isActive ? tilt : {})}
       onClick={!isActive ? onSelect : undefined}
       aria-hidden={!isActive}
-      className={`surface-card grid w-[var(--slide-w)] shrink-0 items-center gap-6 p-4 transition-[transform,opacity,filter,border-color,background-color] duration-700 ease-out-expo sm:p-6 lg:grid-cols-12 lg:gap-10 lg:p-8 ${
+      className={`surface-card grid w-[var(--slide-w)] shrink-0 items-center gap-6 p-4 transition-[transform,opacity,filter,border-color,background-color] duration-700 ease-out-expo will-change-transform sm:p-6 lg:grid-cols-12 lg:gap-10 lg:p-8 ${
         isActive
           ? 'scale-100 opacity-100 blur-0'
           : 'cursor-pointer scale-[0.92] opacity-25 blur-[1px] hover:opacity-45'
@@ -70,8 +72,12 @@ export default function ProjectRow({
 
       <div className={`lg:col-span-5 ${flip ? 'lg:order-1' : ''}`}>
         <div className="flex items-center justify-between gap-3">
-          <p className="meta">{project.field}</p>
-          <span className="meta">{String(index + 1).padStart(2, '0')}</span>
+          <p className="meta">
+            <ScrambleText text={project.field} />
+          </p>
+          <span className="meta">
+            <ScrambleText text={String(index + 1).padStart(2, '0')} />
+          </span>
         </div>
 
         <h3 className="mt-3 font-display text-2xl font-semibold leading-tight tracking-[-0.02em] text-on-surface md:text-[1.75rem]">

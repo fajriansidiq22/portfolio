@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import ScrambleText from '../components/ScrambleText';
 import SectionHeading from '../components/SectionHeading';
 import { portfolioData } from '../data/portfolio';
 import { useParallax } from '../hooks/useParallax';
@@ -8,16 +9,13 @@ const stagger = (i: number) => ({ '--i': i }) as CSSProperties;
 
 export default function Education() {
   const { education } = portfolioData;
-  const watermarkRef = useParallax<HTMLSpanElement>(26);
-  const listRef = useReveal<HTMLDivElement>(0.15);
+  const watermarkRef = useParallax<HTMLSpanElement>(60, 'x');
+  const listRef = useReveal<HTMLDivElement>(0.1);
 
   return (
-    <section
-      className="relative overflow-hidden border-t border-[var(--hairline)] py-24 md:py-36"
-      id="education"
-    >
+    <section className="relative overflow-hidden bg-transparent py-24 md:py-36" id="education">
       <div className="wrap relative">
-        {/* Section header backed by oversized low-opacity parallax watermark */}
+        {/* Section header backed by oversized horizontal-parallax watermark */}
         <div className="relative pb-10 pt-4 md:pb-14 md:pt-8">
           <span
             ref={watermarkRef}
@@ -29,18 +27,19 @@ export default function Education() {
 
           <div className="relative z-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeading>Pendidikan</SectionHeading>
-            <p className="meta">{education.degree}</p>
+            <p className="meta">
+              <ScrambleText text={education.degree} />
+            </p>
           </div>
         </div>
 
-        {/* Full-width editorial horizontal rows separated by crisp 1px hairlines */}
-        <div
-          ref={listRef}
-          className="border-y border-[var(--hairline)] divide-y divide-[var(--hairline)]"
-        >
+        {/* Full-width editorial horizontal rows with animated 1px left-to-right line-draw dividers */}
+        <div ref={listRef}>
+          <span aria-hidden="true" className="line-draw-x" style={stagger(0)} />
+
           {/* Row 01: Prominent institution & degree hierarchy */}
           <article
-            style={stagger(0)}
+            style={stagger(1)}
             className="reveal-stagger group relative grid gap-4 px-4 py-8 transition-colors duration-300 ease-out-expo hover:bg-[var(--surface-elevated)] sm:px-6 md:grid-cols-12 md:items-start md:gap-8 md:py-10"
           >
             <span
@@ -50,7 +49,7 @@ export default function Education() {
 
             <div className="md:col-span-2">
               <span className="meta inline-block transition-colors duration-200 group-hover:text-primary">
-                01
+                <ScrambleText text="01" />
               </span>
             </div>
 
@@ -64,40 +63,51 @@ export default function Education() {
 
             <div className="flex md:col-span-2 md:justify-end">
               <span className="meta inline-flex items-center rounded-lg border border-[var(--hairline)] bg-[var(--surface-pill)] px-3 py-1.5 text-on-surface transition-colors duration-200 group-hover:border-[var(--hairline-hover)] group-hover:text-primary">
-                {education.dateRange}
+                <ScrambleText text={education.dateRange} />
               </span>
             </div>
           </article>
 
           {/* Rows 02+: Concise architectural detail rows from education.details */}
           {education.details.map((detail, idx) => (
-            <div
-              key={detail.label}
-              style={stagger(idx + 1)}
-              className="reveal-stagger group relative grid gap-3 px-4 py-6 transition-colors duration-300 ease-out-expo hover:bg-[var(--surface-elevated)] sm:px-6 md:grid-cols-12 md:items-center md:gap-8"
-            >
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 left-0 w-0.5 origin-top scale-y-0 bg-primary transition-transform duration-300 ease-out-expo group-hover:scale-y-100"
-              />
+            <div key={detail.label}>
+              <span aria-hidden="true" className="line-draw-x" style={stagger(idx + 1)} />
 
-              <div className="md:col-span-2">
-                <span className="meta inline-block transition-colors duration-200 group-hover:text-primary">
-                  {String(idx + 2).padStart(2, '0')}
-                </span>
-              </div>
+              <div
+                style={stagger(idx + 2)}
+                className="reveal-stagger group relative grid gap-3 px-4 py-6 transition-colors duration-300 ease-out-expo hover:bg-[var(--surface-elevated)] sm:px-6 md:grid-cols-12 md:items-center md:gap-8"
+              >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 left-0 w-0.5 origin-top scale-y-0 bg-primary transition-transform duration-300 ease-out-expo group-hover:scale-y-100"
+                />
 
-              <div className="md:col-span-7">
-                <p className="font-display text-lg font-medium text-on-surface transition-transform duration-300 ease-out-expo group-hover:translate-x-1 md:text-xl">
-                  {detail.value}
-                </p>
-              </div>
+                <div className="md:col-span-2">
+                  <span className="meta inline-block transition-colors duration-200 group-hover:text-primary">
+                    <ScrambleText text={String(idx + 2).padStart(2, '0')} />
+                  </span>
+                </div>
 
-              <div className="md:col-span-3 md:text-right">
-                <span className="meta">{detail.label}</span>
+                <div className="md:col-span-7">
+                  <p className="font-display text-lg font-medium text-on-surface transition-transform duration-300 ease-out-expo group-hover:translate-x-1 md:text-xl">
+                    {detail.value}
+                  </p>
+                </div>
+
+                <div className="md:col-span-3 md:text-right">
+                  <span className="meta">
+                    <ScrambleText text={detail.label} />
+                  </span>
+                </div>
               </div>
             </div>
           ))}
+
+          <span
+            aria-hidden="true"
+            className="line-draw-x"
+            style={stagger(education.details.length + 1)}
+          />
         </div>
       </div>
     </section>
