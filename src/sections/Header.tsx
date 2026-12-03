@@ -4,7 +4,7 @@ import { portfolioData } from '../data/portfolio';
 import { useTheme } from '../context/ThemeContext';
 import { magneticProps } from '../hooks/useInteractiveMotion';
 
-const CV_NAME = 'CV-Muhammad-Fajrian-Sidiq.pdf';
+const CV_NAME = 'Muhammad Fajrian Sidiq_CV.pdf';
 
 export default function Header() {
   const { nav, personal } = portfolioData;
