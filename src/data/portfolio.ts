@@ -88,7 +88,7 @@ export const portfolioData: PortfolioData = {
 
   nav: [
     { label: 'Beranda', href: '#home' },
-    { label: 'Tentang & Keahlian', href: '#about' },
+    { label: 'Profil', href: '#about' },
     { label: 'Pendidikan', href: '#education' },
     { label: 'Pengalaman', href: '#experience' },
     { label: 'Proyek', href: '#projects' },
