@@ -6,7 +6,7 @@ export default function Footer() {
   const ref = useReveal<HTMLDivElement>(0.05);
   const links = [
     nav[0],
-    nav[1],
+    { label: 'Profil', href: nav[1].href },
     ...contact.socials.map((s) => ({ label: s.label, href: s.url })),
     nav[nav.length - 1],
   ];
