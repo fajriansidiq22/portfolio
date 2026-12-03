@@ -197,7 +197,7 @@ export const portfolioData: PortfolioData = {
       role: 'Magang, Divisi Perencanaan Program dan Keuangan',
       company: 'Dinas Tenaga Kerja dan Transmigrasi Kabupaten Penajam Paser Utara',
       description:
-        'Menangani administrasi dan pengolahan data: pengelolaan dokumen, Laporan Penutupan Kas, Laporan Rencana Kerja, Laporan LKIP, dan dokumen OPD, serta membantu perbaikan website SIAP GERAK. Proyek khusus: "Redesign Website Profile pada Dinas Tenaga Kerja dan Transmigrasi Kabupaten Penajam Paser Utara Menggunakan Metode Design Thinking", dari prototipe, diskusi, dan evaluasi sampai presentasi.',
+        'Bertanggung jawab mengolah dan memindahkan berbagai dokumen administrasi guna mendukung kelancaran operasional Divisi Perencanaan Program dan Keuangan, termasuk menyusun serta menyiapkan Laporan Penutupan Kas, Laporan Rencana Kerja, Laporan Kinerja Instansi Pemerintah (LKIP), dan berkas administrasi OPD. Selain tugas administratif, turut berkontribusi secara teknis dengan memperbaiki website SIAP GERAK serta merancang ulang tampilan UI/UX website profil instansi menggunakan Figma melalui pendekatan metode Design Thinking.',
       images: ['/images/experience/Disnaker_1.jpeg'],
       techStack: ['Desain UI/UX', 'Design Thinking', 'Pengembangan Web', 'Figma'],
     },
