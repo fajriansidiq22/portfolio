@@ -1,15 +1,13 @@
 import type { CSSProperties } from 'react';
-import ScrambleText from '../components/ScrambleText';
 import SectionHeading from '../components/SectionHeading';
 import { portfolioData } from '../data/portfolio';
-import { useParallax } from '../hooks/useParallax';
 import { useReveal } from '../hooks/useReveal';
 
 const stagger = (i: number) => ({ '--i': i }) as CSSProperties;
 
 export default function Education() {
   const { education } = portfolioData;
-  const watermarkRef = useParallax<HTMLSpanElement>(60, 'x');
+  const watermarkRef = useReveal<HTMLSpanElement>(0.08);
   const listRef = useReveal<HTMLDivElement>(0.1);
 
   return (
@@ -20,7 +18,7 @@ export default function Education() {
           <span
             ref={watermarkRef}
             aria-hidden="true"
-            className="pointer-events-none select-none font-display text-[clamp(3.75rem,13vw,9.5rem)] font-bold leading-none tracking-[-0.04em] text-[var(--watermark)] absolute -top-2 left-0 whitespace-nowrap will-change-transform md:-top-6"
+            className="fade-in pointer-events-none select-none font-display text-[clamp(3.75rem,13vw,9.5rem)] font-bold leading-none tracking-[-0.04em] text-[var(--watermark)] absolute -top-2 left-0 whitespace-nowrap md:-top-6"
           >
             PENDIDIKAN
           </span>
@@ -47,7 +45,7 @@ export default function Education() {
 
                 <div className="md:col-span-2">
                   <span className="meta inline-block transition-colors duration-200 group-hover:text-primary">
-                    <ScrambleText text={String(idx + 1).padStart(2, '0')} />
+                    {String(idx + 1).padStart(2, '0')}
                   </span>
                 </div>
 
@@ -73,7 +71,7 @@ export default function Education() {
 
                 <div className="flex md:col-span-3 md:justify-end">
                   <span className="meta inline-flex items-center rounded-lg border border-[var(--hairline)] bg-[var(--surface-pill)] px-3 py-1.5 text-on-surface transition-colors duration-200 group-hover:border-[var(--hairline-hover)] group-hover:text-primary">
-                    <ScrambleText text={item.period} />
+                    {item.period}
                   </span>
                 </div>
               </article>

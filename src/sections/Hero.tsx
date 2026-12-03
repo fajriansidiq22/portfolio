@@ -4,7 +4,6 @@ import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import BlackHoleCanvas from '../components/BlackHoleCanvas';
 import OrbitRings from '../components/OrbitRings';
 import { portfolioData } from '../data/portfolio';
-import { useParallax } from '../hooks/useParallax';
 import { useReveal } from '../hooks/useReveal';
 import { magneticProps } from '../hooks/useInteractiveMotion';
 
@@ -13,7 +12,6 @@ const wordStyle = (i: number) => ({ '--i': i }) as CSSProperties;
 export default function Hero() {
   const { personal, contact } = portfolioData;
   const ref = useReveal<HTMLDivElement>(0.1);
-  const watermarkRef = useParallax<HTMLSpanElement>(54, 'x');
   const words = personal.displayName.split(' ');
   const [activeRole, setActiveRole] = useState(0);
 
@@ -44,18 +42,17 @@ export default function Hero() {
       <div className="wrap relative z-10">
         {/* Subtle architectural watermark matching other sections */}
         <span
-          ref={watermarkRef}
           aria-hidden="true"
-          className="pointer-events-none select-none font-display text-[clamp(4.25rem,15vw,11rem)] font-bold leading-none tracking-[-0.045em] text-[var(--watermark)] absolute -top-4 left-0 whitespace-nowrap will-change-transform lg:-top-8"
+          className="pointer-events-none select-none font-display text-[clamp(4.25rem,15vw,11rem)] font-bold leading-none tracking-[-0.045em] text-[var(--watermark)] absolute -top-4 left-0 whitespace-nowrap lg:-top-8"
         >
           PORTOFOLIO
         </span>
 
         <div className="relative z-10 grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
           <div ref={ref} className="lg:col-span-7">
-            {/* Interactive role pills */}
+            {/* Interactive role pills — single horizontal line on sm+ */}
             <div
-              className="fade-in mb-7 flex flex-wrap items-center gap-2"
+              className="fade-in mb-7 flex w-max max-w-full flex-wrap items-center gap-1.5 sm:flex-nowrap sm:gap-2"
               style={{ '--d': '80ms' } as CSSProperties}
             >
               {personal.roles.map((role, i) => {
@@ -66,7 +63,7 @@ export default function Hero() {
                     type="button"
                     onClick={() => setActiveRole(i)}
                     onMouseEnter={() => setActiveRole(i)}
-                    className={`inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 font-mono text-xs font-medium transition-[border-color,background-color,color,transform] duration-300 ease-out-expo ${
+                    className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border px-2.5 py-1 font-mono text-[11px] font-medium transition-[border-color,background-color,color,transform] duration-300 ease-out-expo sm:text-xs ${
                       isCurrent
                         ? 'border-primary/40 bg-primary/10 text-primary -translate-y-0.5'
                         : 'border-[var(--hairline)] bg-[var(--surface-elevated)] text-on-surface-variant hover:border-[var(--hairline-hover)] hover:text-on-surface'

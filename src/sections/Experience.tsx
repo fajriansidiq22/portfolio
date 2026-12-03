@@ -1,10 +1,8 @@
 import type { CSSProperties } from 'react';
 import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Image as ImageIcon, X } from 'lucide-react';
-import ScrambleText from '../components/ScrambleText';
 import SectionHeading from '../components/SectionHeading';
 import { portfolioData, type ExperienceEntry } from '../data/portfolio';
-import { useParallax } from '../hooks/useParallax';
 import { useReveal } from '../hooks/useReveal';
 import { handleSpotlightMove } from '../hooks/useSpotlight';
 
@@ -18,7 +16,7 @@ interface LightboxState {
 
 export default function Experience() {
   const { experience } = portfolioData;
-  const watermarkRef = useParallax<HTMLSpanElement>(58, 'x');
+  const watermarkRef = useReveal<HTMLSpanElement>(0.08);
   const timelineRef = useReveal<HTMLOListElement>(0.08);
   const beamRef = useRef<HTMLSpanElement>(null);
   const [litCount, setLitCount] = useState(() =>
@@ -109,7 +107,7 @@ export default function Experience() {
           <span
             ref={watermarkRef}
             aria-hidden="true"
-            className="pointer-events-none select-none font-display text-[clamp(3.25rem,11.5vw,8.5rem)] font-bold leading-none tracking-[-0.04em] text-[var(--watermark)] absolute -top-2 left-0 whitespace-nowrap will-change-transform md:-top-6"
+            className="fade-in pointer-events-none select-none font-display text-[clamp(3.25rem,11.5vw,8.5rem)] font-bold leading-none tracking-[-0.04em] text-[var(--watermark)] absolute -top-2 left-0 whitespace-nowrap md:-top-6"
           >
             PENGALAMAN
           </span>
@@ -156,7 +154,7 @@ export default function Experience() {
                         : 'border-[var(--hairline)] bg-[var(--surface-pill)] text-on-surface group-hover:border-[var(--hairline-hover)] group-hover:text-primary'
                     }`}
                   >
-                    <ScrambleText text={entry.dateRange} />
+                    {entry.dateRange}
                   </span>
                 </div>
 

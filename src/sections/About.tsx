@@ -2,7 +2,6 @@ import type { CSSProperties } from 'react';
 import { Quote } from 'lucide-react';
 import SectionHeading from '../components/SectionHeading';
 import { portfolioData } from '../data/portfolio';
-import { useParallax } from '../hooks/useParallax';
 import { useReveal } from '../hooks/useReveal';
 import { handleSpotlightMove } from '../hooks/useSpotlight';
 
@@ -10,7 +9,7 @@ const stagger = (i: number) => ({ '--i': i }) as CSSProperties;
 
 export default function About() {
   const { about, skills } = portfolioData;
-  const watermarkRef = useParallax<HTMLSpanElement>(-56, 'x');
+  const watermarkRef = useReveal<HTMLSpanElement>(0.08);
   const bioRef = useReveal<HTMLDivElement>(0.08);
   const gridRef = useReveal<HTMLDivElement>(0.08);
 
@@ -22,7 +21,7 @@ export default function About() {
           <span
             ref={watermarkRef}
             aria-hidden="true"
-            className="pointer-events-none select-none font-display text-[clamp(3.75rem,13vw,9.5rem)] font-bold leading-none tracking-[-0.04em] text-[var(--watermark)] absolute -top-2 left-0 whitespace-nowrap will-change-transform md:-top-6"
+            className="fade-in pointer-events-none select-none font-display text-[clamp(3.75rem,13vw,9.5rem)] font-bold leading-none tracking-[-0.04em] text-[var(--watermark)] absolute -top-2 left-0 whitespace-nowrap md:-top-6"
           >
             PROFIL
           </span>

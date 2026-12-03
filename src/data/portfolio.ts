@@ -21,7 +21,7 @@ export interface Certification {
   title: string;
   issuer: string;
   date: string;
-  description: string;
+  description?: string;
   credentialId?: string;
 }
 
@@ -172,24 +172,21 @@ export const portfolioData: PortfolioData = {
         '/images/certificates/E-Certificate AI Training Students x Institut Teknologi Kalimantan (Balikpapan) 2026_page-0001.jpg',
       title: 'Peningkatan Kompetensi dan Literasi Digital Mahasiswa Melalui AI',
       issuer: 'Generation Girl',
-      date: 'Apr 2026',
-      description: 'Pelatihan 12 sampai 16 April 2026.',
+      date: '12 – 16 April 2026',
       credentialId: 'YGMB/CERT/2026/4/0400',
     },
     {
       image: '/images/certificates/M Fajrian Sidiq_Sertifikat_WORKER_page-0001.jpg',
       title: 'Workshop Keprofesian (WORKER) – Starting Your Web Development Journey with Laravel',
       issuer: 'HMSI Institut Teknologi Kalimantan',
-      date: 'Mar 2025',
-      description: 'Workshop 15 sampai 16 Maret 2025 di Institut Teknologi Kalimantan.',
+      date: '15 – 16 Maret 2025',
       credentialId: '077/SFT-Pst/KESMA/ISTANAVA/HMSI/IV/2025',
     },
     {
       image: '/images/certificates/M Fajrian Sidiq_Sertifikat_EKSPRESI_page-0001.jpg',
       title: 'Edukasi dan Pelatihan Kreatif Sistem Informasi (EKSPRESI) – From Idea to Reality: Transforming Ideas into Visual with Figma',
       issuer: 'HMSI Institut Teknologi Kalimantan',
-      date: 'Okt 2024',
-      description: 'Pelatihan perancangan UI/UX dan prototyping menggunakan Figma.',
+      date: '20 Oktober 2024',
       credentialId: '2120/SFT-Pst/MEDFO/SYNERGIA/HMSI/I/2025',
     },
   ],

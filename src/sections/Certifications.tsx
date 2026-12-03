@@ -1,18 +1,16 @@
 import type { CSSProperties } from 'react';
 import { useEffect, useState } from 'react';
 import { Award, Maximize2, X } from 'lucide-react';
-import ScrambleText from '../components/ScrambleText';
 import SectionHeading from '../components/SectionHeading';
 import { portfolioData, type Certification } from '../data/portfolio';
 import { lensingTiltProps } from '../hooks/useInteractiveMotion';
-import { useParallax } from '../hooks/useParallax';
 import { useReveal } from '../hooks/useReveal';
 
 const stagger = (i: number) => ({ '--i': i }) as CSSProperties;
 
 export default function Certifications() {
   const { certifications } = portfolioData;
-  const watermarkRef = useParallax<HTMLSpanElement>(-56, 'x');
+  const watermarkRef = useReveal<HTMLSpanElement>(0.08);
   const gridRef = useReveal<HTMLOListElement>(0.1);
   const tilt = lensingTiltProps(2.8);
 
@@ -39,7 +37,7 @@ export default function Certifications() {
           <span
             ref={watermarkRef}
             aria-hidden="true"
-            className="pointer-events-none select-none font-display text-[clamp(3.5rem,12vw,8.75rem)] font-bold leading-none tracking-[-0.04em] text-[var(--watermark)] absolute -top-2 left-0 whitespace-nowrap will-change-transform md:-top-6"
+            className="fade-in pointer-events-none select-none font-display text-[clamp(3.5rem,12vw,8.75rem)] font-bold leading-none tracking-[-0.04em] text-[var(--watermark)] absolute -top-2 left-0 whitespace-nowrap md:-top-6"
           >
             SERTIFIKAT
           </span>
@@ -118,8 +116,8 @@ export default function Certifications() {
                   </span>
 
                   <div className="relative z-10 flex items-center justify-between gap-2">
-                    <span className="meta inline-flex items-center rounded-lg border border-[var(--hairline)] bg-[var(--surface-pill)] px-2.5 py-1 text-on-surface transition-colors duration-200 group-hover:border-[var(--hairline-hover)] group-hover:text-primary">
-                      <ScrambleText text={cert.date} />
+                    <span className="meta inline-flex items-center whitespace-nowrap rounded-lg border border-[var(--hairline)] bg-[var(--surface-pill)] px-2.5 py-1 text-on-surface transition-colors duration-200 group-hover:border-[var(--hairline-hover)] group-hover:text-primary">
+                      {cert.date}
                     </span>
                   </div>
 
@@ -129,10 +127,6 @@ export default function Certifications() {
 
                   <p className="relative z-10 mt-2 text-sm font-medium text-primary">
                     {cert.issuer}
-                  </p>
-
-                  <p className="relative z-10 mt-3 text-sm leading-relaxed text-on-surface-variant">
-                    {cert.description}
                   </p>
 
                   {/* Dedicated Credential ID Footer Row */}
