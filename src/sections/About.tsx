@@ -39,25 +39,32 @@ export default function About() {
             onMouseMove={handleSpotlightMove}
             className="surface-card reveal-stagger p-6 sm:p-8"
           >
-            <figure className="flex gap-3.5 rounded-lg border border-[var(--hairline)] bg-[var(--surface-pill)] p-4">
-              <Quote size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-primary" />
-              <blockquote className="text-sm italic leading-relaxed text-on-surface-variant">
-                {about.quote}
-              </blockquote>
-            </figure>
-
-            <p className="prose-justify mt-6 max-w-4xl text-on-surface-variant" lang="id">
+            <p className="prose-justify w-full max-w-none text-justify text-on-surface-variant" lang="id">
               {about.body}
             </p>
+
+            <figure className="mt-5 flex items-center gap-3 rounded-lg border border-[var(--hairline)] bg-[var(--surface-pill)] px-4 py-2.5">
+              <Quote size={16} aria-hidden="true" className="shrink-0 text-primary" />
+              <div className="flex flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                <blockquote className="text-xs italic leading-relaxed text-on-surface-variant sm:text-sm">
+                  “{about.quote}”
+                </blockquote>
+                <figcaption className="meta shrink-0 text-right text-on-surface-variant">
+                  — {about.quoteAuthor}
+                </figcaption>
+              </div>
+            </figure>
           </div>
 
-          <div ref={gridRef} className="grid gap-4 sm:grid-cols-2">
+          <div ref={gridRef} className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {skills.map((group, idx) => (
               <div
                 key={group.category}
                 style={stagger(idx)}
                 onMouseMove={handleSpotlightMove}
-                className="surface-card surface-card-lift reveal-stagger p-5 sm:p-6"
+                className={`surface-card surface-card-lift reveal-stagger p-5 sm:p-6 ${
+                  idx === skills.length - 1 && skills.length % 2 === 1 ? 'md:col-span-2' : ''
+                }`}
               >
                 <div className="flex items-center justify-between gap-3 border-b border-[var(--hairline)] pb-3">
                   <h3 className="font-display text-base font-semibold tracking-tight text-on-surface">

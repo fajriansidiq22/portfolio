@@ -55,6 +55,7 @@ export interface PortfolioData {
   about: {
     headline: string;
     quote: string;
+    quoteAuthor: string;
     body: string;
     status: string;
     location: string;
@@ -96,10 +97,10 @@ export const portfolioData: PortfolioData = {
 
   about: {
     headline: 'Profil & Tech Stack',
-    quote:
-      'Saya tertarik merancang dan mengembangkan solusi digital yang fungsional, ramah pengguna, dan sesuai kebutuhan pengguna.',
+    quote: 'Design is not just what it looks like and feels like. Design is how it works.',
+    quoteAuthor: 'Steve Jobs',
     body:
-      'Selama kuliah saya mengerjakan pengembangan web, perancangan antarmuka dan prototipe di Figma, analisis sistem, pemodelan proses bisnis, serta pengolahan data. Kepanitiaan kampus dan magang di Dinas Tenaga Kerja dan Transmigrasi Kabupaten Penajam Paser Utara melatih komunikasi, koordinasi, dan kerja tim saya.',
+      'Fresh graduate S1 Sistem Informasi Institut Teknologi Kalimantan dengan pengalaman dalam administrasi, pengolahan data, dan penyusunan laporan melalui kerja praktik di Dinas Tenanga Kerja dan Transmigrasi Penajam Paser Utara serta sebagai Sekretaris Sponsorship kepanitiaan INSPACE 2024. Memiliki kemampuan pengembangan web, UI/UX Design, dan visualisasi data melalui pembangunan Dashboard Visualisasi Portofolio CPL-CPMK untuk mendukung akreditasi program studi Sistem Informasi Institut Teknologi Kalimantan.',
     status: 'Tersedia untuk kerja dan proyek',
     location: 'Kalimantan Timur, Indonesia',
   },
@@ -107,7 +108,7 @@ export const portfolioData: PortfolioData = {
   skills: [
     {
       category: 'Frontend',
-      skills: ['HTML', 'CSS', 'TypeScript', 'React', 'Vue', 'Inertia.js', 'Vite', 'Tailwind CSS'],
+      skills: ['HTML', 'CSS', 'TypeScript', 'React.js', 'Vue.js', 'Inertia.js', 'Vite', 'Tailwind CSS'],
     },
     {
       category: 'Backend',
@@ -118,8 +119,34 @@ export const portfolioData: PortfolioData = {
       skills: ['MySQL', 'PostgreSQL', 'Firebase Firestore', 'Supabase'],
     },
     {
-      category: 'Tools',
-      skills: ['Figma', 'Git', 'GitHub', 'GitHub Actions', 'VS Code'],
+      category: 'Pemodelan Sistem',
+      skills: [
+        'Google Colab',
+        'Git',
+        'GitHub',
+        'GitHub Actions',
+        'ArchiMate',
+        'Bizagi Modeler',
+        'Cisco Packet Tracer',
+      ],
+    },
+    {
+      category: 'Desain',
+      skills: ['Figma', 'Canva', 'Adobe Illustrator'],
+    },
+    {
+      category: 'Administrasi',
+      skills: [
+        'Microsoft Excel',
+        'Microsoft Word',
+        'Microsoft PowerPoint',
+        'Google Docs',
+        'Google Spreadsheet',
+      ],
+    },
+    {
+      category: 'Bahasa',
+      skills: ['Indonesia (Native)', 'Inggris (Conversational)'],
     },
   ],
 
