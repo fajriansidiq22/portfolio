@@ -142,7 +142,7 @@ export default function Header() {
           </button>
 
           <a
-            href="./cv.pdf"
+            href="./Muhammad Fajrian Sidiq_CV.pdf"
             download={CV_NAME}
             {...magneticProps(4)}
             className="btn btn-primary hidden sm:inline-flex"
@@ -192,7 +192,7 @@ export default function Header() {
             );
           })}
           <a
-            href="./cv.pdf"
+            href="./Muhammad Fajrian Sidiq_CV.pdf"
             download={CV_NAME}
             onClick={() => setMobileOpen(false)}
             className="btn btn-primary mt-4"
