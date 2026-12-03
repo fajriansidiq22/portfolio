@@ -211,7 +211,7 @@ export const portfolioData: PortfolioData = {
       role: 'Sekretaris, Divisi Sponsorship',
       company: 'INSPACE ITK 2024',
       description:
-        'Mengelola surat-menyurat, menyusun proposal kemitraan sponsor, mendokumentasikan kegiatan, dan menjaga komunikasi dengan sponsor eksternal.',
+        'Bertanggung jawab menyusun proposal kerja sama, mengelola dokumen administrasi sponsorship, serta menyiapkan penawaran kepada calon sponsor. Aktif mengoordinasikan komunikasi dan tindak lanjut kerja sama dengan sponsor maupun media partner, hingga berkontribusi dalam pencapaian target pendanaan sebesar Rp10 juta melalui perolehan 7 sponsor dan 20+ media partner.',
       techStack: ['Administrasi', 'Koordinasi Sponsorship', 'Dokumentasi'],
     },
     {
@@ -219,7 +219,7 @@ export const portfolioData: PortfolioData = {
       role: 'Staf Kepanitiaan, Divisi Sponsorship',
       company: 'INSPACE ITK 2023',
       description:
-        'Mendukung divisi sponsorship: menjalin relasi kemitraan, menyusun dan mengirim proposal kerja sama, mengurus tugas administratif, dan menyiapkan teknis acara.',
+        'Berperan dalam mengidentifikasi dan menghubungi calon sponsor potensial serta menyiapkan proposal dan materi penawaran kerja sama. Turut berkontribusi melampaui target pendanaan dengan pencapaian dana sebesar Rp20 juta dari target Rp10 juta, yang didukung oleh 5+ sponsor dan 15+ media partner.',
       techStack: ['Komunikasi', 'Kerja Sama Tim', 'Manajemen Sponsorship'],
     },
   ],
