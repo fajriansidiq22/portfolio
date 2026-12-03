@@ -27,55 +27,18 @@ export default function Education() {
 
           <div className="relative z-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeading>Pendidikan</SectionHeading>
-            <p className="meta">
-              <ScrambleText text={education.degree} />
-            </p>
           </div>
         </div>
 
-        {/* Full-width editorial horizontal rows with animated 1px left-to-right line-draw dividers */}
+        {/* 2 clean editorial horizontal rows with animated 1px left-to-right line-draw dividers */}
         <div ref={listRef}>
-          <span aria-hidden="true" className="line-draw-x" style={stagger(0)} />
+          {education.map((item, idx) => (
+            <div key={item.institution}>
+              <span aria-hidden="true" className="line-draw-x" style={stagger(idx)} />
 
-          {/* Row 01: Prominent institution & degree hierarchy */}
-          <article
-            style={stagger(1)}
-            className="reveal-stagger group relative grid gap-4 px-4 py-8 transition-colors duration-300 ease-out-expo hover:bg-[var(--surface-elevated)] sm:px-6 md:grid-cols-12 md:items-start md:gap-8 md:py-10"
-          >
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 left-0 w-0.5 origin-top scale-y-0 bg-primary transition-transform duration-300 ease-out-expo group-hover:scale-y-100"
-            />
-
-            <div className="md:col-span-2">
-              <span className="meta inline-block transition-colors duration-200 group-hover:text-primary">
-                <ScrambleText text="01" />
-              </span>
-            </div>
-
-            <div className="md:col-span-8">
-              <h3 className="text-2xl font-semibold leading-tight tracking-[-0.02em] text-on-surface transition-transform duration-300 ease-out-expo group-hover:translate-x-1 md:text-3xl">
-                {education.program}
-              </h3>
-              <p className="mt-2 font-medium text-primary">{education.degree}</p>
-              <p className="mt-3 max-w-2xl text-on-surface-variant">{education.description}</p>
-            </div>
-
-            <div className="flex md:col-span-2 md:justify-end">
-              <span className="meta inline-flex items-center rounded-lg border border-[var(--hairline)] bg-[var(--surface-pill)] px-3 py-1.5 text-on-surface transition-colors duration-200 group-hover:border-[var(--hairline-hover)] group-hover:text-primary">
-                <ScrambleText text={education.dateRange} />
-              </span>
-            </div>
-          </article>
-
-          {/* Rows 02+: Concise architectural detail rows from education.details */}
-          {education.details.map((detail, idx) => (
-            <div key={detail.label}>
-              <span aria-hidden="true" className="line-draw-x" style={stagger(idx + 1)} />
-
-              <div
-                style={stagger(idx + 2)}
-                className="reveal-stagger group relative grid gap-3 px-4 py-6 transition-colors duration-300 ease-out-expo hover:bg-[var(--surface-elevated)] sm:px-6 md:grid-cols-12 md:items-center md:gap-8"
+              <article
+                style={stagger(idx + 1)}
+                className="reveal-stagger group relative grid gap-4 px-4 py-8 transition-colors duration-300 ease-out-expo hover:bg-[var(--surface-elevated)] sm:px-6 md:grid-cols-12 md:items-start md:gap-8 md:py-10"
               >
                 <span
                   aria-hidden="true"
@@ -84,30 +47,40 @@ export default function Education() {
 
                 <div className="md:col-span-2">
                   <span className="meta inline-block transition-colors duration-200 group-hover:text-primary">
-                    <ScrambleText text={String(idx + 2).padStart(2, '0')} />
+                    <ScrambleText text={String(idx + 1).padStart(2, '0')} />
                   </span>
                 </div>
 
                 <div className="md:col-span-7">
-                  <p className="font-display text-lg font-medium text-on-surface transition-transform duration-300 ease-out-expo group-hover:translate-x-1 md:text-xl">
-                    {detail.value}
-                  </p>
+                  <h3 className="text-2xl font-semibold leading-tight tracking-[-0.02em] text-on-surface transition-transform duration-300 ease-out-expo group-hover:translate-x-1 md:text-3xl">
+                    {item.institution}
+                  </h3>
+                  <p className="mt-2 font-medium text-primary">{item.degree}</p>
+
+                  {item.gpa && (
+                    <p className="mt-3 text-sm leading-relaxed text-on-surface-variant sm:text-base">
+                      IPK {item.gpa}
+                    </p>
+                  )}
+
+                  {item.thesis && (
+                    <p className="mt-3 max-w-2xl text-justify text-sm leading-relaxed text-on-surface-variant sm:text-base">
+                      <span className="font-medium text-on-surface">Skripsi: </span>
+                      “{item.thesis}”
+                    </p>
+                  )}
                 </div>
 
-                <div className="md:col-span-3 md:text-right">
-                  <span className="meta">
-                    <ScrambleText text={detail.label} />
+                <div className="flex md:col-span-3 md:justify-end">
+                  <span className="meta inline-flex items-center rounded-lg border border-[var(--hairline)] bg-[var(--surface-pill)] px-3 py-1.5 text-on-surface transition-colors duration-200 group-hover:border-[var(--hairline-hover)] group-hover:text-primary">
+                    <ScrambleText text={item.period} />
                   </span>
                 </div>
-              </div>
+              </article>
             </div>
           ))}
 
-          <span
-            aria-hidden="true"
-            className="line-draw-x"
-            style={stagger(education.details.length + 1)}
-          />
+          <span aria-hidden="true" className="line-draw-x" style={stagger(education.length)} />
         </div>
       </div>
     </section>

@@ -1,13 +1,20 @@
 import type { CSSProperties } from 'react';
 import { useEffect, useRef, useState } from 'react';
+import { ChevronLeft, ChevronRight, Image as ImageIcon, X } from 'lucide-react';
 import ScrambleText from '../components/ScrambleText';
 import SectionHeading from '../components/SectionHeading';
-import { portfolioData } from '../data/portfolio';
+import { portfolioData, type ExperienceEntry } from '../data/portfolio';
 import { useParallax } from '../hooks/useParallax';
 import { useReveal } from '../hooks/useReveal';
 import { handleSpotlightMove } from '../hooks/useSpotlight';
 
 const stagger = (i: number) => ({ '--i': i }) as CSSProperties;
+
+interface LightboxState {
+  title: string;
+  images: string[];
+  index: number;
+}
 
 export default function Experience() {
   const { experience } = portfolioData;
@@ -20,6 +27,9 @@ export default function Experience() {
       ? experience.length
       : 1,
   );
+  const [expanded, setExpanded] = useState<Record<string, boolean>>({});
+  const [failedImgs, setFailedImgs] = useState<Record<string, boolean>>({});
+  const [lightbox, setLightbox] = useState<LightboxState | null>(null);
 
   // Progressive luminous timeline beam driven by scroll progress through the timeline
   useEffect(() => {
@@ -62,6 +72,32 @@ export default function Experience() {
     };
   }, [experience.length, timelineRef]);
 
+  useEffect(() => {
+    if (!lightbox) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightbox(null);
+      if (e.key === 'ArrowRight') {
+        setLightbox((prev) =>
+          prev ? { ...prev, index: (prev.index + 1) % prev.images.length } : null,
+        );
+      }
+      if (e.key === 'ArrowLeft') {
+        setLightbox((prev) =>
+          prev
+            ? { ...prev, index: (prev.index - 1 + prev.images.length) % prev.images.length }
+            : null,
+        );
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [lightbox]);
+
+  const openLightbox = (entry: ExperienceEntry, index: number) => {
+    if (!entry.images || entry.images.length === 0) return;
+    setLightbox({ title: entry.role, images: entry.images, index });
+  };
+
   return (
     <section
       className="relative overflow-hidden bg-transparent py-24 md:py-32"
@@ -79,7 +115,7 @@ export default function Experience() {
           </span>
 
           <div className="relative z-10">
-            <SectionHeading>Pengalaman & Kontribusi</SectionHeading>
+            <SectionHeading as="h1">Pengalaman</SectionHeading>
           </div>
         </div>
 
@@ -99,9 +135,15 @@ export default function Experience() {
 
           {experience.map((entry, idx) => {
             const isLit = idx < litCount;
+            const key = entry.company + entry.dateRange;
+            const images = entry.images ?? [];
+            const isExpanded = Boolean(expanded[key]);
+            const hasMore = images.length > 3;
+            const visibleImages = hasMore && !isExpanded ? images.slice(0, 3) : images;
+
             return (
               <li
-                key={entry.company + entry.dateRange}
+                key={key}
                 style={stagger(idx)}
                 className="reveal-stagger group relative grid gap-4 md:grid-cols-[12rem_1fr] md:gap-10"
               >
@@ -168,6 +210,86 @@ export default function Experience() {
                     {entry.description}
                   </p>
 
+                  {/* Multi-image documentation gallery (max 3 visible + Lihat Selengkapnya) */}
+                  {images.length > 0 && (
+                    <div className="relative z-10 mt-5">
+                      <div
+                        className={`grid gap-2.5 ${
+                          isExpanded ? 'grid-cols-2 sm:grid-cols-3' : 'grid-cols-3'
+                        }`}
+                      >
+                        {visibleImages.map((src, imgIdx) => {
+                          const isThirdCollapsed = hasMore && !isExpanded && imgIdx === 2;
+                          const isBroken = Boolean(failedImgs[src]);
+
+                          return (
+                            <div
+                              key={src}
+                              className="group/thumb relative aspect-[16/10] overflow-hidden rounded-lg border border-[var(--hairline)] bg-surface-container"
+                            >
+                              {isBroken ? (
+                                <div className="arch-grid flex h-full w-full flex-col items-center justify-center gap-1 px-2 text-center">
+                                  <ImageIcon
+                                    size={16}
+                                    aria-hidden="true"
+                                    className="text-primary/70"
+                                  />
+                                  <span className="meta text-[10px]">Dokumentasi</span>
+                                </div>
+                              ) : (
+                                <button
+                                  type="button"
+                                  onClick={() => openLightbox(entry, imgIdx)}
+                                  aria-label={`Lihat foto dokumentasi ${imgIdx + 1} dari ${entry.role}`}
+                                  className="block h-full w-full"
+                                >
+                                  <img
+                                    src={src}
+                                    alt={`Dokumentasi ${entry.role} ${imgIdx + 1}`}
+                                    width={640}
+                                    height={400}
+                                    loading="lazy"
+                                    decoding="async"
+                                    onError={() =>
+                                      setFailedImgs((prev) => ({ ...prev, [src]: true }))
+                                    }
+                                    className="h-full w-full object-cover transition-transform duration-500 ease-out-expo group-hover/thumb:scale-105 motion-reduce:transition-none"
+                                  />
+                                </button>
+                              )}
+
+                              {isThirdCollapsed && (
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setExpanded((prev) => ({ ...prev, [key]: true }))
+                                  }
+                                  className="absolute inset-0 flex items-center justify-center bg-slate-950/75 px-2 text-center font-mono text-[11px] font-medium text-white backdrop-blur-xs transition-colors duration-200 hover:bg-slate-950/85"
+                                >
+                                  Lihat Selengkapnya (+{images.length - 3})
+                                </button>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+
+                      {hasMore && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setExpanded((prev) => ({ ...prev, [key]: !prev[key] }))
+                          }
+                          className="meta mt-2.5 inline-flex items-center gap-1.5 text-primary transition-colors duration-200 hover:underline"
+                        >
+                          {isExpanded
+                            ? 'Sembunyikan'
+                            : `Lihat Selengkapnya (+${images.length - 3})`}
+                        </button>
+                      )}
+                    </div>
+                  )}
+
                   <ul className="relative z-10 mt-5 flex flex-wrap gap-2">
                     {entry.techStack.map((tech) => (
                       <li key={tech} className="skill-pill">
@@ -181,6 +303,83 @@ export default function Experience() {
           })}
         </ol>
       </div>
+
+      {/* Lightbox Modal for Experience Gallery */}
+      {lightbox && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Galeri ${lightbox.title}`}
+          onClick={() => setLightbox(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-4xl overflow-hidden rounded-2xl border border-[var(--hairline)] bg-surface p-3 sm:p-4"
+          >
+            <div className="mb-3 flex items-center justify-between gap-4 px-1">
+              <div className="min-w-0">
+                <p className="truncate font-display text-sm font-semibold text-on-surface sm:text-base">
+                  {lightbox.title}
+                </p>
+                <p className="meta">
+                  {lightbox.index + 1} / {lightbox.images.length}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setLightbox(null)}
+                aria-label="Tutup galeri"
+                className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg border border-[var(--hairline)] bg-[var(--surface-elevated)] text-on-surface hover:border-[var(--hairline-hover)] hover:text-primary"
+              >
+                <X size={18} aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="relative flex items-center justify-center">
+              <img
+                src={lightbox.images[lightbox.index]}
+                alt={`Dokumentasi ${lightbox.title} ${lightbox.index + 1}`}
+                className="max-h-[72vh] w-full rounded-xl object-contain"
+              />
+
+              {lightbox.images.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    aria-label="Foto sebelumnya"
+                    onClick={() =>
+                      setLightbox((prev) =>
+                        prev
+                          ? {
+                              ...prev,
+                              index: (prev.index - 1 + prev.images.length) % prev.images.length,
+                            }
+                          : null,
+                      )
+                    }
+                    className="absolute left-2 inline-flex size-10 items-center justify-center rounded-lg border border-white/15 bg-surface/85 text-on-surface backdrop-blur-sm hover:border-primary/50 hover:text-primary"
+                  >
+                    <ChevronLeft size={18} aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Foto berikutnya"
+                    onClick={() =>
+                      setLightbox((prev) =>
+                        prev ? { ...prev, index: (prev.index + 1) % prev.images.length } : null,
+                      )
+                    }
+                    className="absolute right-2 inline-flex size-10 items-center justify-center rounded-lg border border-white/15 bg-surface/85 text-on-surface backdrop-blur-sm hover:border-primary/50 hover:text-primary"
+                  >
+                    <ChevronRight size={18} aria-hidden="true" />
+                  </button>
+                </>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

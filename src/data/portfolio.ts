@@ -8,19 +8,21 @@ export interface SkillGroup {
   skills: string[];
 }
 
-export interface Education {
+export interface EducationEntry {
+  institution: string;
   degree: string;
-  dateRange: string;
-  program: string;
-  description: string;
-  details: { label: string; value: string }[];
+  period: string;
+  gpa?: string;
+  thesis?: string;
 }
 
 export interface Certification {
+  image?: string;
   title: string;
   issuer: string;
   date: string;
   description: string;
+  credentialId?: string;
 }
 
 export interface ExperienceEntry {
@@ -28,6 +30,7 @@ export interface ExperienceEntry {
   role: string;
   company: string;
   description: string;
+  images?: string[];
   techStack: string[];
 }
 
@@ -57,7 +60,7 @@ export interface PortfolioData {
     location: string;
   };
   skills: SkillGroup[];
-  education: Education;
+  education: EducationEntry[];
   certifications: Certification[];
   experience: ExperienceEntry[];
   projects: Project[];
@@ -120,36 +123,47 @@ export const portfolioData: PortfolioData = {
     },
   ],
 
-  education: {
-    degree: 'Sarjana Sistem Informasi (S.Kom)',
-    dateRange: 'Lulus',
-    program: 'Sistem Informasi, Institut Teknologi Kalimantan (ITK)',
-    description:
-      'Berfokus pada pemrograman web, desain antarmuka (UI/UX), visualisasi data, dan analisis proses bisnis.',
-    details: [
-      { label: 'Institusi', value: 'Institut Teknologi Kalimantan' },
-      { label: 'Konsentrasi', value: 'Pengembangan Web & Desain UI/UX' },
-    ],
-  },
+  education: [
+    {
+      institution: 'Institut Teknologi Kalimantan',
+      degree: 'Sarjana, Sistem Informasi (S.Kom)',
+      period: 'Agustus 2022 – Agustus 2026',
+      gpa: '3.66 / 4.00',
+      thesis:
+        'Pengembangan Dashboard Visualisasi Portofolio Hubungan CPL-CPMK Untuk Mendukung Akreditasi Pada Kriteria Relevansi Pendidikan Dengan Menggunakan Metode Design Thinking',
+    },
+    {
+      institution: 'SMAN 1 Penajam Paser Utara',
+      degree: 'Sekolah Menengah Atas (SMA)',
+      period: 'Juli 2019 – Juli 2022',
+    },
+  ],
 
   certifications: [
     {
+      image:
+        '/images/certificates/E-Certificate AI Training Students x Institut Teknologi Kalimantan (Balikpapan) 2026_page-0001.jpg',
       title: 'Peningkatan Kompetensi dan Literasi Digital Mahasiswa Melalui AI',
       issuer: 'Generation Girl',
       date: 'Apr 2026',
-      description: 'Pelatihan 12 sampai 16 April 2026. ID kredensial YGMB/CERT/2026/4/0400.',
+      description: 'Pelatihan 12 sampai 16 April 2026.',
+      credentialId: 'YGMB/CERT/2026/4/0400',
     },
     {
+      image: '/images/certificates/M Fajrian Sidiq_Sertifikat_WORKER_page-0001.jpg',
       title: 'Workshop Keprofesian (WORKER) – Starting Your Web Development Journey with Laravel',
       issuer: 'HMSI Institut Teknologi Kalimantan',
       date: 'Mar 2025',
-      description: 'Workshop 15 sampai 16 Maret 2025 di Institut Teknologi Kalimantan. ID kredensial 077/SFT-Pst/KESMA/ISTANAVA/HMSI/IV/2025.',
+      description: 'Workshop 15 sampai 16 Maret 2025 di Institut Teknologi Kalimantan.',
+      credentialId: '077/SFT-Pst/KESMA/ISTANAVA/HMSI/IV/2025',
     },
     {
+      image: '/images/certificates/M Fajrian Sidiq_Sertifikat_EKSPRESI_page-0001.jpg',
       title: 'Edukasi dan Pelatihan Kreatif Sistem Informasi (EKSPRESI) – From Idea to Reality: Transforming Ideas into Visual with Figma',
       issuer: 'HMSI Institut Teknologi Kalimantan',
       date: 'Okt 2024',
       description: 'Pelatihan perancangan UI/UX dan prototyping menggunakan Figma.',
+      credentialId: '2120/SFT-Pst/MEDFO/SYNERGIA/HMSI/I/2025',
     },
   ],
 
@@ -160,6 +174,12 @@ export const portfolioData: PortfolioData = {
       company: 'Dinas Tenaga Kerja dan Transmigrasi Kabupaten Penajam Paser Utara',
       description:
         'Menangani administrasi dan pengolahan data: pengelolaan dokumen, Laporan Penutupan Kas, Laporan Rencana Kerja, Laporan LKIP, dan dokumen OPD, serta membantu perbaikan website SIAP GERAK. Proyek khusus: "Redesign Website Profile pada Dinas Tenaga Kerja dan Transmigrasi Kabupaten Penajam Paser Utara Menggunakan Metode Design Thinking", dari prototipe, diskusi, dan evaluasi sampai presentasi.',
+      images: [
+        '/images/experience/magang-1.jpg',
+        '/images/experience/magang-2.jpg',
+        '/images/experience/magang-3.jpg',
+        '/images/experience/magang-4.jpg',
+      ],
       techStack: ['Desain UI/UX', 'Design Thinking', 'Pengembangan Web', 'Figma'],
     },
     {
