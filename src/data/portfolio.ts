@@ -83,7 +83,7 @@ export const portfolioData: PortfolioData = {
     avatar: '', // Kosong = otomatis memakai src/assets/profile.jpg
     name: 'fajriansidiq',
     displayName: 'Muhammad Fajrian Sidiq',
-    roles: ['Web Developer', 'UI/UX Designer', 'Data Analyst', 'Data Visualization'],
+    roles: ['Business Analysis', 'Web Development', 'UI/UX Design', 'Data Visualization'],
   },
 
   nav: [
