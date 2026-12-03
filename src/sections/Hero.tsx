@@ -48,11 +48,11 @@ export default function Hero() {
           PORTOFOLIO
         </span>
 
-        <div className="relative z-10 grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="relative z-10 grid items-center gap-10 lg:grid-cols-12 lg:gap-10">
           <div ref={ref} className="lg:col-span-7">
-            {/* Interactive role pills — single horizontal line on sm+ */}
+            {/* Interactive role pills — wrap cleanly on mobile, single horizontal line on lg+ */}
             <div
-              className="fade-in mb-7 flex w-max max-w-full flex-wrap items-center gap-1.5 sm:flex-nowrap sm:gap-2"
+              className="fade-in mb-7 flex w-full flex-wrap items-center gap-2 lg:w-max lg:max-w-full lg:flex-nowrap"
               style={{ '--d': '80ms' } as CSSProperties}
             >
               {personal.roles.map((role, i) => {
@@ -130,7 +130,7 @@ export default function Hero() {
             </div>
           </div>
 
-          <div className="animate-float flex justify-center lg:col-span-5 lg:justify-end">
+          <div className="animate-float mx-auto mt-2 flex w-full justify-center lg:col-span-5 lg:mt-0 lg:justify-end">
             <OrbitRings />
           </div>
         </div>

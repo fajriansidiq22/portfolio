@@ -6,7 +6,7 @@ export default function OrbitRings() {
   const avatarSrc = personal.avatar || profileImg;
 
   return (
-    <div className="relative flex aspect-square w-[min(100%,350px)] items-center justify-center sm:w-[410px]">
+    <div className="relative mx-auto flex aspect-square w-[260px] items-center justify-center sm:w-[320px] lg:w-[410px]">
       {/* Precision architectural outer ring with subtle orbital tick marks */}
       <svg
         aria-hidden="true"
@@ -53,7 +53,7 @@ export default function OrbitRings() {
         />
 
         {/* Glass photo frame */}
-        <div className="relative size-52 rounded-2xl border border-white/15 bg-surface-container-high/35 p-1.5 shadow-[0_22px_44px_-22px_rgb(0_0_0/0.55)] backdrop-blur-xl sm:size-60 dark:border-white/10">
+        <div className="relative size-44 rounded-2xl border border-white/15 bg-surface-container-high/35 p-1.5 shadow-[0_22px_44px_-22px_rgb(0_0_0/0.55)] backdrop-blur-xl sm:size-52 lg:size-60 dark:border-white/10">
           <div className="h-full w-full overflow-hidden rounded-xl bg-surface-container">
             <img
               src={avatarSrc}
@@ -66,10 +66,10 @@ export default function OrbitRings() {
             />
           </div>
 
-          <span className="pointer-events-none absolute -right-4 -top-4 z-20 rounded-lg border border-primary/35 bg-surface px-3 py-1.5 font-mono text-xs font-medium text-primary shadow-sm">
+          <span className="pointer-events-none absolute -right-2 -top-3 z-20 rounded-lg border border-primary/35 bg-surface px-2.5 py-1 font-mono text-[11px] font-medium text-primary shadow-sm sm:-right-4 sm:-top-4 sm:px-3 sm:py-1.5 sm:text-xs">
             &lt;Web Developer /&gt;
           </span>
-          <span className="pointer-events-none absolute -bottom-4 -left-4 z-20 rounded-lg border border-primary/35 bg-surface px-3 py-1.5 font-mono text-xs font-medium text-primary shadow-sm">
+          <span className="pointer-events-none absolute -bottom-3 -left-2 z-20 rounded-lg border border-primary/35 bg-surface px-2.5 py-1 font-mono text-[11px] font-medium text-primary shadow-sm sm:-bottom-4 sm:-left-4 sm:px-3 sm:py-1.5 sm:text-xs">
             UI/UX Designer
           </span>
         </div>
