@@ -204,7 +204,10 @@ export default function Experience() {
                     </p>
                   </div>
 
-                  <p className="relative z-10 mt-4 max-w-3xl text-sm leading-relaxed text-on-surface-variant sm:text-base">
+                  <p
+                    className="prose-justify relative z-10 mt-4 text-justify text-sm leading-relaxed text-on-surface-variant sm:text-base"
+                    lang="id"
+                  >
                     {entry.description}
                   </p>
 
