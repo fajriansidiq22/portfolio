@@ -35,13 +35,14 @@ export interface ExperienceEntry {
 }
 
 export interface Project {
-  image?: string;
+  images: string[];
+  imageFit?: 'cover' | 'contain';
   field: string;
   title: string;
   description: string;
   tags: string[];
-  liveUrl: string;
-  sourceUrl: string;
+  ctaLabel: string;
+  ctaUrl: string;
 }
 
 export interface PortfolioData {
@@ -229,25 +230,79 @@ export const portfolioData: PortfolioData = {
 
   projects: [
     {
-      image: '/project1.jpg',
+      images: [
+        '/images/project/project1-1.jpg',
+        '/images/project/project1-2.png',
+        '/images/project/project1-3.png',
+      ],
+      imageFit: 'cover',
       field: 'Website Pemerintah',
       title: 'Redesign Website Profile Disnakertrans PPU',
       description:
         'Redesign website profil Dinas Tenaga Kerja dan Transmigrasi Kabupaten Penajam Paser Utara dengan metode Design Thinking, dari wireframe dan prototipe Figma sampai evaluasi dan presentasi, di samping perbaikan website SIAP GERAK.',
       tags: ['Figma', 'UI/UX Design', 'Design Thinking', 'Prototyping'],
-      liveUrl:
-        'https://www.figma.com/proto/xx86fwDMAMQDmdrEli8t0k/Project-KP?node-id=62-5998&t=UIIQyQPW0uyFE7iq-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1',
-      sourceUrl: '#',
+      ctaLabel: 'Source Code',
+      ctaUrl: '#',
     },
     {
-      image: '/project2.jpg',
+      images: [
+        '/images/project/project2-1.jpg',
+        '/images/project/project2-2.png',
+        '/images/project/project2-3.png',
+      ],
+      imageFit: 'cover',
       field: 'Aplikasi Web',
       title: 'Dashboard Visualisasi Portofolio CPL-CPMK',
       description:
         'Dashboard visualisasi hubungan CPL-CPMK untuk mendukung akreditasi pada kriteria Relevansi Pendidikan di program studi Sistem Informasi ITK.',
       tags: ['Laravel', 'MySQL', 'PHP', 'Tailwind CSS', 'REST API'],
-      liveUrl: '#',
-      sourceUrl: '#',
+      ctaLabel: 'Lihat Prototype',
+      ctaUrl: '#',
+    },
+    {
+      images: [
+        '/images/project/project3-1.png',
+        '/images/project/project3-2.png',
+        '/images/project/project3-3.png',
+      ],
+      imageFit: 'contain',
+      field: 'UI/UX Design · Mobile App',
+      title: 'Hydrolink',
+      description:
+        'Aplikasi digital yang dirancang untuk mengatasi keterbatasan akses air bersih dengan menghubungkan penjual dan pembeli melalui layanan pengiriman yang cepat dan aman. Dilengkapi fitur pembelian air minum, perlengkapan air, serta pembayaran tagihan PDAM untuk memastikan kemudahan dan keandalan akses air bersih bagi masyarakat.',
+      tags: ['Figma', 'UI/UX Design', 'Mobile App', 'Prototyping'],
+      ctaLabel: 'Lihat Prototype',
+      ctaUrl: '#',
+    },
+    {
+      images: [
+        '/images/project/Project4-1.png',
+        '/images/project/Project4-2.png',
+        '/images/project/Project4-3.png',
+      ],
+      imageFit: 'cover',
+      field: 'Web Game',
+      title: 'BoomSweeper',
+      description:
+        'Pengembangan game Minesweeper berbasis web dengan antarmuka yang lebih interaktif dan panduan bermain yang jelas. Dibangun menggunakan HTML, CSS, dan JavaScript dengan fitur pilihan tingkat kesulitan, kontrol klik kiri dan kanan mouse untuk penandaan bom, serta penghitung waktu permainan.',
+      tags: ['HTML', 'CSS', 'JavaScript', 'Web Game'],
+      ctaLabel: 'Lihat Demo',
+      ctaUrl: '#',
+    },
+    {
+      images: [
+        '/images/project/project5-1.png',
+        '/images/project/project5-2.png',
+        '/images/project/project5-3.png',
+      ],
+      imageFit: 'cover',
+      field: 'Web Application',
+      title: 'Travesta',
+      description:
+        'Aplikasi web yang menyajikan informasi dan rekomendasi destinasi wisata di seluruh Indonesia. Dirancang untuk membantu masyarakat dan wisatawan menemukan tujuan wisata menarik berdasarkan beragam kategori seperti pantai, pegunungan, alam, kota, budaya, dan kuliner.',
+      tags: ['Web Development', 'HTML', 'CSS', 'JavaScript'],
+      ctaLabel: 'Source Code',
+      ctaUrl: '#',
     },
   ],
 
