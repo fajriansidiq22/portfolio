@@ -278,7 +278,7 @@ export const portfolioData: PortfolioData = {
     },
     {
       images: [
-        '/images/project/Project4-1.png',
+        '/images/project/project4-1.png',
         '/images/project/Project4-2.png',
         '/images/project/Project4-3.png',
       ],

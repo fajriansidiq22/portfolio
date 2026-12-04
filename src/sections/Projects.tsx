@@ -36,7 +36,7 @@ export default function Projects() {
     <section className="relative overflow-hidden bg-transparent py-24 md:py-32" id="projects">
       <div className="wrap">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <SectionHeading>Proyek Pilihan</SectionHeading>
+          <SectionHeading>Proyek</SectionHeading>
 
           <div className="flex items-center gap-3">
             <span aria-live="polite" className="meta mr-1">
@@ -71,7 +71,7 @@ export default function Projects() {
         ref={revealRef}
         role="region"
         aria-roledescription="carousel"
-        aria-label="Daftar proyek pilihan"
+        aria-label="Daftar proyek"
         onPointerDown={handlePointerDown}
         onPointerUp={handlePointerUp}
         onKeyDown={(e) => {
@@ -113,9 +113,8 @@ export default function Projects() {
               className="inline-flex min-h-8 items-center px-1"
             >
               <span
-                className={`block h-1.5 rounded-full transition-[width,background-color] duration-300 ease-out-expo ${
-                  isCurrent ? 'w-8 bg-primary' : 'w-2.5 bg-[var(--hairline-hover)]'
-                }`}
+                className={`block h-1.5 rounded-full transition-[width,background-color] duration-300 ease-out-expo ${isCurrent ? 'w-8 bg-primary' : 'w-2.5 bg-[var(--hairline-hover)]'
+                  }`}
               />
             </button>
           );
