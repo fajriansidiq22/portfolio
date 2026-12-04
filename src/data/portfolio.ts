@@ -256,7 +256,7 @@ export const portfolioData: PortfolioData = {
       title: 'Dashboard Visualisasi Portofolio CPL-CPMK',
       description:
         'Dashboard visualisasi hubungan CPL-CPMK untuk mendukung akreditasi pada kriteria Relevansi Pendidikan di Program Studi Sistem Informasi ITK. Sistem dashboard ini mentransformasi proses pelaporan dari cara manual menjadi tersistem, sehingga membantu 15 dosen dalam mengelola dan memantau pemetaan lebih dari 70+ mata kuliah selama periode 5 tahun secara lebih efektif.',
-      tags: ['Laravel', 'MySQL', 'PHP', 'Tailwind CSS', 'REST API'],
+      tags: ['Laravel', 'MySQL', 'PHP', 'Tailwind CSS'],
       ctaLabel: 'Source Code',
       ctaUrl: 'https://github.com/fajriansidiq22/cplcpmk-dashboard',
     },
