@@ -302,7 +302,7 @@ export const portfolioData: PortfolioData = {
       title: 'Travesta',
       description:
         'Aplikasi web yang menyajikan informasi dan rekomendasi destinasi wisata di seluruh Indonesia. Dirancang untuk membantu masyarakat dan wisatawan menemukan tujuan wisata menarik berdasarkan beragam kategori seperti pantai, pegunungan, alam, kota, budaya, dan kuliner.',
-      tags: ['Laravel', 'Tailwind CSS'],
+      tags: ['Laravel', 'PHP', 'MySQL', 'Tailwind CSS'],
       ctaLabel: 'Source Code',
       ctaUrl: 'https://github.com/fajriansidiq22/travesta',
     },
