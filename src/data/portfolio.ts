@@ -241,8 +241,9 @@ export const portfolioData: PortfolioData = {
       description:
         'Redesign website profil Dinas Tenaga Kerja dan Transmigrasi Kabupaten Penajam Paser Utara dengan metode Design Thinking, dari wireframe dan prototipe Figma sampai evaluasi dan presentasi, di samping perbaikan website SIAP GERAK.',
       tags: ['Figma', 'UI/UX Design', 'Design Thinking', 'Prototyping'],
-      ctaLabel: 'Source Code',
-      ctaUrl: '#',
+      ctaLabel: 'Lihat Prototype',
+      ctaUrl:
+        'https://www.figma.com/proto/vmH7HuLjYSOGgDSkk081m1/KP?t=NA37Auys9M8XZCQx-1&scaling=scale-down-width&content-scaling=fixed&page-id=0%3A1&node-id=375-812',
     },
     {
       images: [
@@ -254,10 +255,10 @@ export const portfolioData: PortfolioData = {
       field: 'Aplikasi Web',
       title: 'Dashboard Visualisasi Portofolio CPL-CPMK',
       description:
-        'Dashboard visualisasi hubungan CPL-CPMK untuk mendukung akreditasi pada kriteria Relevansi Pendidikan di program studi Sistem Informasi ITK.',
+        'Dashboard visualisasi hubungan CPL-CPMK untuk mendukung akreditasi pada kriteria Relevansi Pendidikan di Program Studi Sistem Informasi ITK. Sistem dashboard ini mentransformasi proses pelaporan dari cara manual menjadi tersistem, sehingga membantu 15 dosen dalam mengelola dan memantau pemetaan lebih dari 70+ mata kuliah selama periode 5 tahun secara lebih efektif.',
       tags: ['Laravel', 'MySQL', 'PHP', 'Tailwind CSS', 'REST API'],
-      ctaLabel: 'Lihat Prototype',
-      ctaUrl: '#',
+      ctaLabel: 'Source Code',
+      ctaUrl: 'https://github.com/fajriansidiq22/cplcpmk-dashboard',
     },
     {
       images: [
@@ -272,7 +273,8 @@ export const portfolioData: PortfolioData = {
         'Aplikasi digital yang dirancang untuk mengatasi keterbatasan akses air bersih dengan menghubungkan penjual dan pembeli melalui layanan pengiriman yang cepat dan aman. Dilengkapi fitur pembelian air minum, perlengkapan air, serta pembayaran tagihan PDAM untuk memastikan kemudahan dan keandalan akses air bersih bagi masyarakat.',
       tags: ['Figma', 'UI/UX Design', 'Mobile App', 'Prototyping'],
       ctaLabel: 'Lihat Prototype',
-      ctaUrl: '#',
+      ctaUrl:
+        'https://www.figma.com/proto/zEs2TxXdBEQ7I2aln1mp2A/HydroLink?node-id=1-8275&t=zNq6eE9LsN7xc624-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A8275&show-proto-sidebar=1',
     },
     {
       images: [
@@ -287,7 +289,7 @@ export const portfolioData: PortfolioData = {
         'Pengembangan game Minesweeper berbasis web dengan antarmuka yang lebih interaktif dan panduan bermain yang jelas. Dibangun menggunakan HTML, CSS, dan JavaScript dengan fitur pilihan tingkat kesulitan, kontrol klik kiri dan kanan mouse untuk penandaan bom, serta penghitung waktu permainan.',
       tags: ['HTML', 'CSS', 'JavaScript', 'Web Game'],
       ctaLabel: 'Lihat Demo',
-      ctaUrl: '#',
+      ctaUrl: 'https://fajriansidiq22.github.io/boomsweeper/',
     },
     {
       images: [
@@ -302,7 +304,7 @@ export const portfolioData: PortfolioData = {
         'Aplikasi web yang menyajikan informasi dan rekomendasi destinasi wisata di seluruh Indonesia. Dirancang untuk membantu masyarakat dan wisatawan menemukan tujuan wisata menarik berdasarkan beragam kategori seperti pantai, pegunungan, alam, kota, budaya, dan kuliner.',
       tags: ['Web Development', 'HTML', 'CSS', 'JavaScript'],
       ctaLabel: 'Source Code',
-      ctaUrl: '#',
+      ctaUrl: 'https://github.com/fajriansidiq22/travesta',
     },
   ],
 
