@@ -314,7 +314,7 @@ export const portfolioData: PortfolioData = {
     intro: 'Terbuka untuk kerja penuh waktu, proyek freelance, dan diskusi kolaborasi.',
     whatsapp: { label: '+62 851-1707-5454', url: 'https://wa.me/6285117075454' },
     socials: [
-      { label: 'LinkedIn', url: 'https://www.linkedin.com/in/muhammad-fajrian-sidiq-1147641a0/' },
+      { label: 'LinkedIn', url: 'https://www.linkedin.com/in/muhammad-fajrian-sidiq-1147641a0' },
       { label: 'GitHub', url: 'https://github.com/fajriansidiq22' },
     ],
   },
